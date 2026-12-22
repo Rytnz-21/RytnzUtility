@@ -25,15 +25,22 @@
     </form>
 
     <div id="panel" hidden>
+      <div id="home">
+        <form class="stack" id="newfolder">
+          <input class="field" id="foldername" placeholder="Nama folder baru" maxlength="40" required>
+          <button class="btn">Buat folder</button>
+        </form>
+        <div class="grid" id="folders"></div>
+      </div>
+      <div id="inside" hidden>
+      <button class="btn ghost back" id="up">Semua folder</button>
+      <h3 class="muted" id="folder"></h3>
+      <div class="row back" id="tools">
+        <button class="btn ghost" id="rename">Ganti nama</button>
+        <button class="btn ghost" id="drop">Hapus folder</button>
+      </div>
       <form class="stack" id="form">
         <input class="field" id="title" placeholder="Judul" maxlength="80" required>
-        <select class="field" id="category">
-          <option value="projects">Projects</option>
-          <option value="addons">Minecraft Addons</option>
-          <option value="web">Web Design</option>
-          <option value="about">About</option>
-          <option value="banner">Banner video (halaman utama)</option>
-        </select>
         <textarea class="field" id="description" rows="3" placeholder="Deskripsi"></textarea>
         <input class="field" id="link" type="url" placeholder="Link (https://...)">
         <label>Gambar<input class="field" id="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
@@ -43,6 +50,7 @@
         <button class="btn ghost" type="reset">Batal / kosongkan</button>
       </form>
       <div class="grid" id="grid"></div>
+      </div>
     </div>
     <p class="status" id="status"></p>
   </div>
@@ -51,7 +59,8 @@
 <script src="config.js"></script>
 <script src="common.js"></script>
 <script>
-let editing = null;
+let editing = null, current = null;
+let categories = {};
 const say = text => $("status").textContent = text;
 
 async function refresh() {
@@ -65,13 +74,61 @@ async function refresh() {
   $("login").hidden = !!session;
   $("logout").hidden = !session;
   $("panel").hidden = !admin;
-  if (admin) list();
+  if (admin) open_(current);
 }
 
+async function open_(key) {
+  current = key;
+  $("form").reset();
+  say("");
+  const res = await fetchFolders();
+  if (res.error) return say(res.error.message);
+  categories = Object.fromEntries(res.data.map(f => [f.id, f.name]));
+  if (key !== current) return;
+  $("home").hidden = !!key;
+  $("tools").hidden = key === "banner";
+  $("inside").hidden = !key;
+  $("folder").textContent = key ? "Upload ke: " + categories[key] : "";
+  $("grid").replaceChildren();
+  if (key) return list();
+  $("folders").replaceChildren(...Object.entries(categories).map(([k, name]) =>
+    el("button", { className: "item folder", onclick: () => open_(k) },
+      el("i", { className: "fa-solid " + (icons[k] || "fa-folder") }),
+      el("h3", { textContent: name }))));
+}
+$("up").onclick = () => open_(null);
+
+$("newfolder").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("foldername").value.trim();
+  if (!name) return;
+  const { error } = await db.from("folders").insert({ name });
+  if (error) return say(error.message);
+  e.target.reset();
+  open_(null);
+};
+
+$("rename").onclick = async () => {
+  const name = prompt("Nama baru", categories[current])?.trim();
+  if (!name) return;
+  const { error } = await db.from("folders").update({ name }).eq("id", current);
+  if (error) return say(error.message);
+  open_(current);
+};
+
+$("drop").onclick = async () => {
+  if (!confirm("Hapus folder " + categories[current] + "?")) return;
+  const { error } = await db.from("folders").delete().eq("id", current);
+  if (error) return say(error.code === "23503" ? "Kosongkan isi folder dulu." : error.message);
+  open_(null);
+};
+
 async function list() {
+  const folder = current;
   const { data, error } = await fetchListings();
   if (error) return say(error.message);
-  $("grid").replaceChildren(...data.map(item => {
+  if (folder !== current) return;
+  $("grid").replaceChildren(...data.filter(i => i.category === folder).map(item => {
     const box = card(item);
     box.append(el("div", { className: "row" },
       el("button", { className: "btn ghost", textContent: "Edit", onclick: () => edit(item) }),
@@ -83,7 +140,6 @@ async function list() {
 function edit(item) {
   editing = item;
   $("title").value = item.title;
-  $("category").value = item.category;
   $("description").value = item.description;
   $("link").value = item.link_url || "";
   $("image").value = $("video").value = $("file").value = "";
@@ -118,7 +174,7 @@ $("form").onsubmit = async e => {
   try {
     const row = {
       title: $("title").value.trim(),
-      category: $("category").value,
+      category: current,
       description: $("description").value.trim(),
       link_url: $("link").value.trim() || null,
       image_url: editing?.image_url ?? null,

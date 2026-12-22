@@ -51,7 +51,7 @@ function showPage(id) {
   window.scrollTo(0, 0);
 }
 
-const categories = { projects: "My Projects", addons: "Minecraft Addons", web: "Web Design", about: "About Me" };
+let categories = {};
 let current = null;
 
 function openCategory(key) {
@@ -63,7 +63,7 @@ function openCategory(key) {
 function folderCard([key, name]) {
   const total = items.filter(i => i.category === key).length;
   return el("button", { className: "item folder", onclick: () => openCategory(key) },
-    el("i", { className: "fa-solid " + icons[key] }),
+    el("i", { className: "fa-solid " + (icons[key] || "fa-folder") }),
     el("h3", { textContent: name }),
     el("p", { textContent: total + " item" }));
 }
@@ -84,6 +84,9 @@ function render() {
 async function load() {
   const { data, error } = await fetchListings();
   if (error) { $("status").textContent = "Gagal memuat: " + error.message; return; }
+  const folders = await fetchFolders();
+  if (folders.error) { $("status").textContent = "Gagal memuat: " + folders.error.message; return; }
+  categories = Object.fromEntries(folders.data.filter(f => f.id !== "banner").map(f => [f.id, f.name]));
   items = data; loaded = true; render();
   const banner = data.find(i => i.category === "banner" && i.video_url);
   if (banner) { $("banner").muted = true; $("banner").src = banner.video_url; $("banner").hidden = false; $("banner").play().catch(() => {}); }

@@ -93,5 +93,19 @@ async function load() {
 }
 load();
 </script>
+<audio id="lagu" src="lagu.mp3" loop></audio>
+<button id="musik" class="btn ghost" style="position:fixed;right:16px;bottom:16px;z-index:9">🔇</button>
+<script>
+const lagu = document.getElementById("lagu");
+const tombol = document.getElementById("musik");
+lagu.onplay = () => tombol.textContent = "🔊";
+lagu.onpause = () => tombol.textContent = "🔇";
+const mulai = () => lagu.play().catch(() => {});
+document.addEventListener("click", e => {
+  if (e.target !== tombol) mulai();
+}, { once: true });
+tombol.onclick = () => lagu.paused ? mulai() : lagu.pause();
+mulai();
+</script>
 </body>
 </html>

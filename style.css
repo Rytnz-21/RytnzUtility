@@ -36,3 +36,7 @@ select.field option{color:#000}
 .item video,.banner{width:100%;border-radius:12px;margin-bottom:12px;background:#0004}
 .banner{display:block;aspect-ratio:16/6;object-fit:cover;margin-bottom:22px}
 .item a{display:inline-block;margin-right:12px}
+.folder{color:#fff;text-align:left;cursor:pointer}
+.folder p{margin:0}
+.back{margin:16px 0 12px}
+.profile-card .banner{aspect-ratio:16/9}

@@ -12,6 +12,7 @@
 <body>
 <section class="page active" id="profile">
   <div class="profile-card glass">
+    <video class="banner" id="banner" autoplay muted loop playsinline preload="auto" disablepictureinpicture hidden></video>
     <img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg" class="avatar" alt="Profile">
     <h1>Rytnz Web</h1>
     <p class="muted">Follow my Instagram and<br>let's connect on WhatsApp.</p>
@@ -30,10 +31,11 @@
       <div class="brand"><img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg" alt="">Rytnz Web</div>
       <button class="btn ghost" onclick="showPage('profile')">Back</button>
     </header>
-    <video class="banner" id="banner" autoplay muted loop playsinline hidden></video>
     <h2>Main Interface.</h2>
     <p class="muted">Explore my collections and listings.</p>
     <input class="field" id="search" type="search" placeholder="Search listings..." oninput="render()">
+    <button class="btn ghost back" id="up" onclick="openCategory(null)" hidden>Semua kategori</button>
+    <h3 id="folder" hidden></h3>
     <div class="grid" id="grid"></div>
     <p class="status" id="status">Loading...</p>
   </div>
@@ -49,12 +51,34 @@ function showPage(id) {
   window.scrollTo(0, 0);
 }
 
+const categories = { projects: "My Projects", addons: "Minecraft Addons", web: "Web Design", about: "About Me" };
+let current = null;
+
+function openCategory(key) {
+  current = key;
+  $("search").value = "";
+  render();
+}
+
+function folderCard([key, name]) {
+  const total = items.filter(i => i.category === key).length;
+  return el("button", { className: "item folder", onclick: () => openCategory(key) },
+    el("i", { className: "fa-solid " + icons[key] }),
+    el("h3", { textContent: name }),
+    el("p", { textContent: total + " item" }));
+}
+
 function render() {
   if (!loaded) return;
-  const q = $("search").value.toLowerCase();
-  const found = items.filter(i => i.category !== "banner" && (i.title + " " + i.category + " " + i.description).toLowerCase().includes(q));
-  $("grid").replaceChildren(...found.map(card));
-  $("status").textContent = found.length ? "" : "No listings found.";
+  const q = $("search").value.trim().toLowerCase();
+  const showFolders = !current && !q;
+  const found = items.filter(i => i.category !== "banner"
+    && (!current || i.category === current)
+    && (i.title + " " + i.description).toLowerCase().includes(q));
+  $("up").hidden = $("folder").hidden = !current;
+  $("folder").textContent = categories[current] || "";
+  $("grid").replaceChildren(...(showFolders ? Object.entries(categories).map(folderCard) : found.map(card)));
+  $("status").textContent = showFolders || found.length ? "" : "Belum ada isi.";
 }
 
 async function load() {
@@ -62,7 +86,7 @@ async function load() {
   if (error) { $("status").textContent = "Gagal memuat: " + error.message; return; }
   items = data; loaded = true; render();
   const banner = data.find(i => i.category === "banner" && i.video_url);
-  if (banner) { $("banner").muted = true; $("banner").src = banner.video_url; $("banner").hidden = false; }
+  if (banner) { $("banner").muted = true; $("banner").src = banner.video_url; $("banner").hidden = false; $("banner").play().catch(() => {}); }
 }
 load();
 </script>

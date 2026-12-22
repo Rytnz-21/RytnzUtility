@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#18343b">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<title>Rytnz Web</title>
+</head>
+<body>
+<section class="page active" id="profile">
+  <div class="profile-card glass">
+    <img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg" class="avatar" alt="Profile">
+    <h1>Rytnz Web</h1>
+    <p class="muted">Follow my Instagram and<br>let's connect on WhatsApp.</p>
+    <div class="stack">
+      <a class="btn" href="https://instagram.com/rytnzzz8" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i>Instagram</a>
+      <a class="btn" href="https://wa.me/628987665650" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a>
+      <button class="btn ghost" onclick="showPage('listing')">Main Interface</button>
+    </div>
+    <div class="footer">© 2026 Rytnz Web</div>
+  </div>
+</section>
+
+<section class="page" id="listing">
+  <div class="listing-wrapper glass">
+    <header class="topbar">
+      <div class="brand"><img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg" alt="">Rytnz Web</div>
+      <button class="btn ghost" onclick="showPage('profile')">Back</button>
+    </header>
+    <video class="banner" id="banner" autoplay muted loop playsinline hidden></video>
+    <h2>Main Interface.</h2>
+    <p class="muted">Explore my collections and listings.</p>
+    <input class="field" id="search" type="search" placeholder="Search listings..." oninput="render()">
+    <div class="grid" id="grid"></div>
+    <p class="status" id="status">Loading...</p>
+  </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+let items = [], loaded = false;
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+  window.scrollTo(0, 0);
+}
+
+function render() {
+  if (!loaded) return;
+  const q = $("search").value.toLowerCase();
+  const found = items.filter(i => i.category !== "banner" && (i.title + " " + i.category + " " + i.description).toLowerCase().includes(q));
+  $("grid").replaceChildren(...found.map(card));
+  $("status").textContent = found.length ? "" : "No listings found.";
+}
+
+async function load() {
+  const { data, error } = await fetchListings();
+  if (error) { $("status").textContent = "Gagal memuat: " + error.message; return; }
+  items = data; loaded = true; render();
+  const banner = data.find(i => i.category === "banner" && i.video_url);
+  if (banner) { $("banner").muted = true; $("banner").src = banner.video_url; $("banner").hidden = false; }
+}
+load();
+</script>
+</body>
+</html>

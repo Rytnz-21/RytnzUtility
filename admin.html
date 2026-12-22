@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#18343b">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+<title>Admin · Rytnz Web</title>
+</head>
+<body>
+<section class="page active">
+  <div class="listing-wrapper glass">
+    <header class="topbar">
+      <h2>Admin</h2>
+      <button class="btn ghost" id="logout" hidden>Logout</button>
+    </header>
+
+    <form class="stack" id="login">
+      <input class="field" id="email" type="email" placeholder="Email" required>
+      <input class="field" id="password" type="password" placeholder="Password" required>
+      <button class="btn">Login</button>
+    </form>
+
+    <div id="panel" hidden>
+      <form class="stack" id="form">
+        <input class="field" id="title" placeholder="Judul" maxlength="80" required>
+        <select class="field" id="category">
+          <option value="projects">Projects</option>
+          <option value="addons">Minecraft Addons</option>
+          <option value="web">Web Design</option>
+          <option value="about">About</option>
+          <option value="banner">Banner video (halaman utama)</option>
+        </select>
+        <textarea class="field" id="description" rows="3" placeholder="Deskripsi"></textarea>
+        <input class="field" id="link" type="url" placeholder="Link (https://...)">
+        <label>Gambar<input class="field" id="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <label>Video MP4/WebM (maks. 50 MB)<input class="field" id="video" type="file" accept="video/mp4,video/webm"></label>
+        <label>File download, misalnya .mcaddon atau .zip (maks. 50 MB)<input class="field" id="file" type="file"></label>
+        <button class="btn" id="save">Simpan</button>
+        <button class="btn ghost" type="reset">Batal / kosongkan</button>
+      </form>
+      <div class="grid" id="grid"></div>
+    </div>
+    <p class="status" id="status"></p>
+  </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+let editing = null;
+const say = text => $("status").textContent = text;
+
+async function refresh() {
+  const { data: { session } } = await db.auth.getSession();
+  let admin = false;
+  if (session) {
+    const { data } = await db.from("admins").select("user_id").eq("user_id", session.user.id);
+    admin = !!data?.length;
+    if (!admin) say("Akun ini belum terdaftar sebagai admin.");
+  }
+  $("login").hidden = !!session;
+  $("logout").hidden = !session;
+  $("panel").hidden = !admin;
+  if (admin) list();
+}
+
+async function list() {
+  const { data, error } = await fetchListings();
+  if (error) return say(error.message);
+  $("grid").replaceChildren(...data.map(item => {
+    const box = card(item);
+    box.append(el("div", { className: "row" },
+      el("button", { className: "btn ghost", textContent: "Edit", onclick: () => edit(item) }),
+      el("button", { className: "btn ghost", textContent: "Hapus", onclick: () => remove(item) })));
+    return box;
+  }));
+}
+
+function edit(item) {
+  editing = item;
+  $("title").value = item.title;
+  $("category").value = item.category;
+  $("description").value = item.description;
+  $("link").value = item.link_url || "";
+  $("image").value = $("video").value = $("file").value = "";
+  $("save").textContent = "Update";
+  window.scrollTo(0, 0);
+}
+
+async function remove(item) {
+  if (!confirm("Hapus " + item.title + "?")) return;
+  const { error } = await db.from("listings").delete().eq("id", item.id);
+  if (error) return say(error.message);
+  if (editing?.id === item.id) $("form").reset();
+  say("Terhapus.");
+  list();
+}
+
+async function upload(file, raw) {
+  if (file.size > 50 * 1024 * 1024) throw new Error(file.name + " lebih dari 50 MB");
+  const path = crypto.randomUUID() + "." + file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "");
+  const body = raw ? new Blob([file], { type: "application/octet-stream" }) : file;
+  const { error } = await db.storage.from("images").upload(path, body);
+  if (error) throw error;
+  return db.storage.from("images").getPublicUrl(path, raw ? { download: file.name } : {}).data.publicUrl;
+}
+
+$("form").onreset = () => { editing = null; $("save").textContent = "Simpan"; };
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  $("save").disabled = true;
+  say("Menyimpan...");
+  try {
+    const row = {
+      title: $("title").value.trim(),
+      category: $("category").value,
+      description: $("description").value.trim(),
+      link_url: $("link").value.trim() || null,
+      image_url: editing?.image_url ?? null,
+      video_url: editing?.video_url ?? null,
+      file_url: editing?.file_url ?? null
+    };
+    const image = $("image").files[0], video = $("video").files[0], file = $("file").files[0];
+    if (row.category === "banner" && !video && !row.video_url) throw new Error("Banner wajib punya video");
+    if (image) row.image_url = await upload(image);
+    if (video) row.video_url = await upload(video);
+    if (file) row.file_url = await upload(file, true);
+    const { error } = editing
+      ? await db.from("listings").update(row).eq("id", editing.id)
+      : await db.from("listings").insert(row);
+    if (error) throw error;
+    $("form").reset();
+    say("Tersimpan.");
+    list();
+  } catch (err) {
+    say("Gagal: " + err.message);
+  } finally {
+    $("save").disabled = false;
+  }
+};
+
+$("login").onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await db.auth.signInWithPassword({ email: $("email").value, password: $("password").value });
+  if (error) return say("Login gagal: " + error.message);
+  say("");
+  refresh();
+};
+
+$("logout").onclick = async () => { await db.auth.signOut(); say(""); refresh(); };
+refresh();
+</script>
+</body>
+</html>

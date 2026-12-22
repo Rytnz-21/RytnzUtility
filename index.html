@@ -1,14 +1,60 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Web Gw</title>
-  <style>
-    body { font-family: sans-serif; text-align: center; padding: 40px; background: #111; color: white; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmbaTakam Ngawi</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .card {
+    background: rgba(255,255,255,0.1);
+    padding: 35px 25px;
+    border-radius: 24px;
+    max-width: 340px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+  }
+  img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid white;
+    object-fit: cover;
+  }
+  h1 { margin: 15px 0 5px; font-size: 26px; }
+  p { opacity: 0.85; margin: 0 0 25px; }
+  a {
+    display: block;
+    margin: 12px 0;
+    padding: 14px;
+    border-radius: 14px;
+    background: white;
+    color: #111;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  a:active { transform: scale(0.98); }
+</style>
 </head>
 <body>
-  <h1>Halo, ini web gw!</h1>
-  <p>Dibuat dari HP doang.</p>
+  <div class="card">
+    <img src="https://i.pravatar.cc/300" alt="Foto profil">
+    <h1>AmbaTakam</h1>
+    <p>Dari Ngawi, bikin web sendiri dari HP 😎</p>
+    <a href="https://instagram.com/rytnzzz8">Instagram</a>
+    <a href="https://wa.me/628987665650">WhatsApp</a>
+  </div>
 </body>
 </html>

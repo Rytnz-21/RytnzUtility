@@ -3,17 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#18343b">
+<meta name="theme-color" content="#08060a">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="style.css">
 <title>Rytnz Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+html,body{overscroll-behavior:none}
+#intro{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle,#294b50,#0e2025 70%);animation:pergi .9s ease 3.5s forwards}
+#intro img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid #fff;animation:muncul .9s cubic-bezier(.2,.8,.2,1) both,cahaya 2s ease-in-out infinite}
+#intro span{display:flex;font-family:'Cinzel',serif;font-size:32px;font-weight:700}
+#intro i{font-style:normal;padding:0 1px;animation:huruf .9s cubic-bezier(.2,.8,.2,1) both}
+.profile-card h1,.brand{font-family:'Cinzel',serif}
+@keyframes muncul{from{opacity:0;transform:scale(.4)}}
+@keyframes huruf{from{opacity:0;transform:translateY(18px) scale(1.25);filter:blur(10px)}60%{text-shadow:0 0 18px #8fd8e0}}
+@keyframes cahaya{50%{box-shadow:0 0 45px #8fd8e099}}
+@keyframes pergi{to{opacity:0;transform:scale(1.08);visibility:hidden}}
+.profile-card .avatar{animation:melayang 4s ease-in-out infinite;box-shadow:0 0 35px #8fd8e066}
+@keyframes melayang{50%{transform:translateY(-8px)}}
+.profile-card .stack>*{animation:tombol .6s ease 3.9s backwards}
+.profile-card .stack>:nth-child(2){animation-delay:4.05s}
+.profile-card .stack>:nth-child(3){animation-delay:4.2s}
+@keyframes tombol{from{opacity:0;transform:translateY(18px)}}
+</style>
+<style>
+body{background:radial-gradient(ellipse at 50% -10%,#6e0b14,transparent 60%),radial-gradient(ellipse at 100% 100%,#3a060c,transparent 55%),#08060a;background-attachment:fixed}
+#intro{background:radial-gradient(circle,#4a070f,#060406 70%)}
+#intro i{color:#fff4ee}
+@keyframes huruf{from{opacity:0;transform:translateY(18px) scale(1.25);filter:blur(10px)}60%{text-shadow:0 0 20px #ff3b4e}}
+@keyframes cahaya{50%{box-shadow:0 0 55px #ff2439aa}}
+#intro img{border-color:#e0303f}
+.glass{position:relative;border:1px solid transparent;background:linear-gradient(165deg,#1c0d12ee,#0d090eee) padding-box,linear-gradient(150deg,#ff4053,#ff405318 35%,#ffffff10 65%,#d9a86a99) border-box;box-shadow:0 30px 80px #000b,0 0 60px #a3101f33}
+.ring{position:relative;width:156px;height:156px;margin:0 auto 22px;display:grid;place-items:center;animation:melayang 4s ease-in-out infinite}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff2e43,transparent 30%,#e2b577 55%,transparent 75%,#ff2e43);-webkit-mask:radial-gradient(circle,transparent 72px,#000 73px);mask:radial-gradient(circle,transparent 72px,#000 73px);animation:putar 5s linear infinite}
+.profile-card .ring .avatar{width:136px;height:136px;margin:0;border:0;animation:none;box-shadow:0 0 40px #ff24394d}
+@keyframes putar{to{transform:rotate(360deg)}}
+.profile-card h1{font-size:34px;letter-spacing:2px;background:linear-gradient(100deg,#fff 35%,#ff6675 50%,#fff 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilau 6s linear infinite}
+@keyframes kilau{from{background-position:100% 0}to{background-position:-150% 0}}
+h2,h3{font-family:'Cinzel',serif;letter-spacing:.5px}
+.muted,.item p,.status,.footer{color:#bfa9ad}
+.btn{background:linear-gradient(135deg,#d51f33,#7d0b18);color:#fff;border-color:#ff6b7a55;box-shadow:0 8px 24px #b0102444;letter-spacing:.5px}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:#ffffff0a;border-color:#ffffff26;box-shadow:none}
+.field{background:#ffffff0a;border-color:#ffffff1f;outline:none;transition:.3s}
+.field:focus{border-color:#ff4053;box-shadow:0 0 0 4px #ff405326}
+.item{background:linear-gradient(160deg,#ffffff12,#ffffff05);border-color:#ffffff17;transition:.35s;animation:kartu .6s cubic-bezier(.2,.8,.2,1) backwards}
+.item:nth-child(2){animation-delay:.08s}.item:nth-child(3){animation-delay:.16s}.item:nth-child(n+4){animation-delay:.24s}
+.item:hover,.item:active{transform:translateY(-4px);border-color:#ff405399;box-shadow:0 12px 30px #b0102455}
+.item i{color:#ff5566;filter:drop-shadow(0 0 8px #ff243988)}
+@keyframes kartu{from{opacity:0;transform:translateY(22px) scale(.95)}}
+.banner{border:1px solid #ff405344}
+.petal{position:fixed;top:-20px;width:11px;height:15px;border-radius:12px 0;background:linear-gradient(#e02a3d,#7a0915);pointer-events:none;z-index:5;opacity:.6;animation:gugur linear infinite}
+@keyframes gugur{to{transform:translate(60px,110vh) rotate(420deg)}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
+</style>
 </head>
 <body>
+<div id="intro">
+  <img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg" alt="">
+  <span aria-label="Rytnz Web"><i style="animation-delay:0.80s">R</i><i style="animation-delay:0.92s">y</i><i style="animation-delay:1.04s">t</i><i style="animation-delay:1.16s">n</i><i style="animation-delay:1.28s">z</i><i>&nbsp;</i><i style="animation-delay:1.52s">W</i><i style="animation-delay:1.64s">e</i><i style="animation-delay:1.76s">b</i></span>
+</div>
 <section class="page active" id="profile">
   <div class="profile-card glass">
     <video class="banner" id="banner" autoplay muted loop playsinline preload="auto" disablepictureinpicture hidden></video>
-    <img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg" class="avatar" alt="Profile">
+    <div class="ring"><img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg" class="avatar" alt="Profile"></div>
     <h1>Rytnz Web</h1>
     <p class="muted">Follow my Instagram and<br>let's connect on WhatsApp.</p>
     <div class="stack">
@@ -106,6 +160,16 @@ document.addEventListener("click", e => {
 }, { once: true });
 tombol.onclick = () => lagu.paused ? mulai() : lagu.pause();
 mulai();
+</script>
+<script>
+for (let n = 0; n < 12; n++) {
+  const p = document.createElement("span");
+  p.className = "petal";
+  p.style.left = Math.random() * 95 + "%";
+  p.style.animationDuration = 7 + Math.random() * 7 + "s";
+  p.style.animationDelay = -Math.random() * 14 + "s";
+  document.body.append(p);
+}
 </script>
 </body>
 </html>

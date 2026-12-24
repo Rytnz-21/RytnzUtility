@@ -440,4 +440,6 @@ select.field option{
 .menu-head img{background:#ffffff14}
 .chat-msg .no-avatar{width:34px;height:34px;border-radius:50%;
   background:#ffffff14;flex-shrink:0}
-#loginBtn{width:100%;justify-content:center}
+#loginBtn{display:flex!important;width:100%!important;
+  justify-content:center!important;align-items:center;
+  margin:0 auto!important}

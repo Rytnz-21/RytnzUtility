@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08060a"><meta name="robots" content="noindex,nofollow">
+<title>Admin Tools · Rytnz Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:radial-gradient(ellipse at 50% -10%,#6e0b14,transparent 60%),radial-gradient(ellipse at 100% 100%,#3a060c,transparent 55%),#08060a;background-attachment:fixed}
+.glass{position:relative;border:1px solid transparent;background:linear-gradient(165deg,#1c0d12ee,#0d090eee) padding-box,linear-gradient(150deg,#ff4053,#ff405318 35%,#ffffff10 65%,#d9a86a99) border-box;box-shadow:0 30px 80px #000b,0 0 60px #a3101f33}
+h1,h2,h3{font-family:'Cinzel',serif}.admin-wrap{max-width:920px;margin:28px auto;padding:22px}
+.topbar{gap:12px}.topbar h1{font-size:25px;margin:0}.sub{color:#bfa9ad;font-size:13px;margin-top:5px}
+.stack{display:grid;gap:12px}.field{background:#ffffff0a;border-color:#ffffff1f;color:white}.field:focus{border-color:#ff4053;box-shadow:0 0 0 4px #ff405326}
+textarea.field{resize:vertical}label{font-size:13px;color:#bfa9ad;display:grid;gap:7px}
+input[type=file]::file-selector-button{margin-right:12px;padding:8px 12px;border:0;border-radius:9px;background:#9c1323;color:#fff}
+.btn{background:linear-gradient(135deg,#d51f33,#7d0b18);color:#fff;border-color:#ff6b7a55}.btn.ghost{background:#ffffff0a;border-color:#ffffff26;box-shadow:none}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-tool{padding:15px;border:1px solid #ffffff20;border-radius:16px;background:#ffffff08;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.admin-tool h3{font-size:14px}.admin-tool p{font-size:12px;color:#bfa9ad;margin-top:5px}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{padding:9px 11px;font-size:12px}.status{min-height:20px;color:#ffb5bd}.section-title{margin:26px 0 13px}.hint{font-size:12px;color:#bfa9ad;line-height:1.6}.toggle{display:flex;align-items:center;gap:9px}.toggle input{accent-color:#d51f33;width:17px;height:17px}
+.preview{width:100%;height:360px;border:1px solid #ffffff22;border-radius:14px;background:white}.hidden{display:none!important}
+@media(max-width:600px){.admin-wrap{margin:12px;padding:16px}.admin-grid{grid-template-columns:1fr}.topbar{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main class="admin-wrap glass">
+  <header class="topbar">
+    <div><h1>Admin Tools</h1><p class="sub">Manage interactive tools shown in Main Interface.</p></div>
+    <div class="actions"><a class="btn ghost" href="index.html" style="text-decoration:none"><i class="fa-solid fa-house"></i> Website</a><button class="btn ghost" id="logout" type="button" hidden>Logout</button></div>
+  </header>
+
+  <form id="login" class="stack">
+    <h2>Admin Login</h2>
+    <input class="field" id="email" type="email" placeholder="Email" autocomplete="username" required>
+    <input class="field" id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="btn" id="loginButton">Login</button>
+  </form>
+
+  <section id="panel" hidden>
+    <h2 class="section-title" id="formHeading">Upload New Tool</h2>
+    <form id="toolForm" class="stack">
+      <input class="field" id="title" maxlength="80" placeholder="Tool name, e.g. SVG Text Extractor" required>
+      <textarea class="field" id="description" rows="3" maxlength="300" placeholder="Short description for visitors"></textarea>
+      <div class="admin-grid">
+        <label>Category
+          <select class="field" id="category">
+            <option value="Converter">Converter</option><option value="Editor">Editor</option><option value="Utility">Utility</option><option value="Developer">Developer Tools</option><option value="Other">Other</option>
+          </select>
+        </label>
+        <label>Font Awesome icon class
+          <input class="field" id="icon" value="fa-toolbox" maxlength="60" placeholder="fa-toolbox">
+        </label>
+      </div>
+      <label>HTML file (max 5 MB)
+        <input class="field" id="htmlFile" type="file" accept=".html,text/html">
+      </label>
+      <p class="hint">Upload satu file HTML mandiri. File CSS, JavaScript, dan gambar eksternal harus disematkan di dalam HTML atau di-host pada URL yang memang digunakan oleh tool tersebut.</p>
+      <label class="toggle"><input type="checkbox" id="published" checked> Publish / tampilkan di Main Interface</label>
+      <div class="actions">
+        <button class="btn" id="saveButton" type="submit">Upload Tool</button>
+        <button class="btn ghost" id="cancelEdit" type="button" hidden>Cancel Edit</button>
+      </div>
+    </form>
+
+    <h2 class="section-title">Tools Library</h2>
+    <div class="admin-grid" id="toolList"></div>
+    <p class="hint" style="margin-top:12px">Pengunjung hanya melihat tool yang berstatus Published. Data tools tersimpan di tabel `tools`, bukan `folders` atau `listings`.</p>
+  </section>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(() => {
+  const $id = id => document.getElementById(id);
+  const say = message => $id('status').textContent = message || '';
+  let user = null, editing = null, tools = [];
+  const validIcon = value => /^[a-z0-9-]{1,60}$/i.test(value || '') ? value : 'fa-toolbox';
+
+  async function isAdmin(session) {
+    if (!session?.user) return false;
+    const { data, error } = await db.from('admins').select('user_id').eq('user_id', session.user.id).maybeSingle();
+    if (error) { say('Admin check failed: ' + error.message); return false; }
+    return !!data;
+  }
+
+  async function refreshAuth() {
+    const { data: { session }, error } = await db.auth.getSession();
+    if (error) { say(error.message); return; }
+    user = session?.user || null;
+    const admin = await isAdmin(session);
+    $id('login').hidden = admin;
+    $id('panel').hidden = !admin;
+    $id('logout').hidden = !admin;
+    if (admin) await loadTools();
+    else if (session) {
+      await db.auth.signOut();
+      say('Akun ini belum terdaftar sebagai admin.');
+    }
+  }
+
+  $id('login').addEventListener('submit', async event => {
+    event.preventDefault();
+    $id('loginButton').disabled = true;
+    say('Signing in...');
+    const { error } = await db.auth.signInWithPassword({ email: $id('email').value.trim(), password: $id('password').value });
+    $id('loginButton').disabled = false;
+    if (error) { say('Login gagal: ' + error.message); return; }
+    await refreshAuth();
+  });
+
+  $id('logout').addEventListener('click', async () => { await db.auth.signOut(); user = null; resetForm(); await refreshAuth(); say('Logged out.'); });
+
+  function resetForm() {
+    editing = null;
+    $id('toolForm').reset();
+    $id('icon').value = 'fa-toolbox';
+    $id('published').checked = true;
+    $id('formHeading').textContent = 'Upload New Tool';
+    $id('saveButton').textContent = 'Upload Tool';
+    $id('cancelEdit').hidden = true;
+  }
+  $id('cancelEdit').addEventListener('click', resetForm);
+
+  async function uploadHtml(file) {
+    const path = user.id + '/' + crypto.randomUUID() + '.html';
+    const { error } = await db.storage.from('tool-files').upload(path, file, { contentType: 'text/html; charset=utf-8', upsert: false });
+    if (error) throw error;
+    const { data } = db.storage.from('tool-files').getPublicUrl(path);
+    return { path, url: data.publicUrl };
+  }
+
+  $id('toolForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!user) return say('Login admin diperlukan.');
+    const file = $id('htmlFile').files[0];
+    if (!editing && !file) return say('Pilih file HTML terlebih dahulu.');
+    if (file && !file.name.toLowerCase().endsWith('.html')) return say('File harus berekstensi .html.');
+    if (file && file.size > 5 * 1024 * 1024) return say('Ukuran maksimal file HTML adalah 5 MB.');
+    $id('saveButton').disabled = true;
+    say('Saving tool...');
+    let uploaded = null;
+    try {
+      const row = {
+        title: $id('title').value.trim(),
+        description: $id('description').value.trim(),
+        category: $id('category').value,
+        icon: validIcon($id('icon').value.trim()),
+        is_published: $id('published').checked
+      };
+      if (file) {
+        uploaded = await uploadHtml(file);
+        row.file_url = uploaded.url;
+        row.storage_path = uploaded.path;
+      }
+      let result;
+      if (editing) result = await db.from('tools').update(row).eq('id', editing.id);
+      else result = await db.from('tools').insert(row);
+      if (result.error) throw result.error;
+      // Remove replaced old file only after the database update succeeded.
+      if (editing && uploaded && editing.storage_path) {
+        const { error: removeError } = await db.storage.from('tool-files').remove([editing.storage_path]);
+        if (removeError) console.warn('Old tool file could not be removed:', removeError.message);
+      }
+      resetForm();
+      say(editing ? 'Tool updated.' : 'Tool uploaded.');
+      await loadTools();
+    } catch (error) {
+      if (uploaded?.path) await db.storage.from('tool-files').remove([uploaded.path]);
+      say('Gagal: ' + (error.message || String(error)));
+    } finally { $id('saveButton').disabled = false; }
+  });
+
+  function editTool(tool) {
+    editing = tool;
+    $id('title').value = tool.title || '';
+    $id('description').value = tool.description || '';
+    $id('category').value = tool.category || 'Utility';
+    $id('icon').value = tool.icon || 'fa-toolbox';
+    $id('published').checked = !!tool.is_published;
+    $id('htmlFile').value = '';
+    $id('formHeading').textContent = 'Edit Tool';
+    $id('saveButton').textContent = 'Save Changes';
+    $id('cancelEdit').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function togglePublish(tool) {
+    const { error } = await db.from('tools').update({ is_published: !tool.is_published }).eq('id', tool.id);
+    if (error) { say(error.message); return; }
+    say(tool.is_published ? 'Tool hidden from visitors.' : 'Tool published.');
+    await loadTools();
+  }
+
+  async function deleteTool(tool) {
+    if (!confirm('Delete "' + tool.title + '" and its uploaded HTML file?')) return;
+    const { error } = await db.from('tools').delete().eq('id', tool.id);
+    if (error) { say('Delete failed: ' + error.message); return; }
+    if (tool.storage_path) {
+      const { error: storageError } = await db.storage.from('tool-files').remove([tool.storage_path]);
+      if (storageError) say('Data terhapus, tetapi file Storage gagal dihapus: ' + storageError.message);
+      else say('Tool deleted.');
+    } else say('Tool deleted.');
+    if (editing?.id === tool.id) resetForm();
+    await loadTools();
+  }
+
+  async function loadTools() {
+    const list = $id('toolList');
+    list.replaceChildren();
+    const { data, error } = await db.from('tools').select('*').order('created_at', { ascending: false });
+    if (error) { say('Tidak dapat memuat tools: ' + error.message); return; }
+    tools = data || [];
+    if (!tools.length) { list.textContent = 'Belum ada tools.'; return; }
+    tools.forEach(tool => {
+      const item = document.createElement('article'); item.className = 'admin-tool';
+      const info = document.createElement('div');
+      const title = document.createElement('h3'); title.textContent = tool.title;
+      const desc = document.createElement('p'); desc.textContent = (tool.category || 'Utility') + ' · ' + (tool.is_published ? 'Published' : 'Hidden');
+      info.append(title, desc);
+      const actions = document.createElement('div'); actions.className = 'actions';
+      const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'btn ghost'; edit.textContent = 'Edit'; edit.addEventListener('click', () => editTool(tool));
+      const publish = document.createElement('button'); publish.type = 'button'; publish.className = 'btn ghost'; publish.textContent = tool.is_published ? 'Hide' : 'Publish'; publish.addEventListener('click', () => togglePublish(tool));
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'btn ghost'; del.textContent = 'Delete'; del.addEventListener('click', () => deleteTool(tool));
+      actions.append(edit, publish, del); item.append(info, actions); list.append(item);
+    });
+  }
+
+  db.auth.onAuthStateChange(() => { setTimeout(refreshAuth, 0); });
+  refreshAuth();
+})();
+</script>
+</body>
+</html>

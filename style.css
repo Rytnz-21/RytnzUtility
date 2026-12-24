@@ -1,4 +1,3 @@
-
 *{margin:0;padding:0;box-sizing:border-box}
 
 body{
@@ -27,12 +26,10 @@ button,input,select,textarea{font:inherit}
   animation:appear .45s ease
 }
 
-/* Profile tetap di tengah layar */
 #profile.page.active{
   align-items:center
 }
 
-/* Listing mengikuti tinggi konten, bukan tinggi layar */
 #listing.page.active{
   display:block
 }
@@ -334,17 +331,16 @@ select.field option{
 .form-msg.ok{color:#83d9b5}
 
 /* ===== MENU GARIS TIGA ===== */
-#menuBtn{position:absolute;top:14px;right:14px;z-index:60;width:52px;height:52px;
-  display:none;place-items:center;background:#160c11cc;
-  border:0;border-left:1px solid #ff405344;
-  border-bottom:1px solid #ff405344;border-radius:0 0 0 14px;
-  color:#fff;font-size:19px;cursor:pointer;backdrop-filter:blur(10px)}
+#menuBtn{position:fixed;top:24px;right:24px;z-index:60;width:42px;height:42px;
+  display:none;place-items:center;background:#160c11b3;
+  border:1px solid #ff405355;border-radius:13px;
+  color:#fff;font-size:17px;cursor:pointer;backdrop-filter:blur(10px)}
 #menuBtn.show{display:grid}
-#menuTab{position:absolute;top:0;right:0;z-index:59;
+#menuTab{position:fixed;top:14px;right:10px;z-index:59;
   padding:64px 14px 16px;background:linear-gradient(180deg,#1c0d12f2,#0d090ef2);
-  border-left:1px solid #ff405344;border-bottom:1px solid #ff405344;
-  border-radius:0 0 0 18px;box-shadow:0 25px 60px #000a;
-  transform:translateY(-105%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  border:1px solid #ff405344;border-radius:18px;
+  box-shadow:0 25px 60px #000a;
+  transform:translateY(-115%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 #menuTab.open{transform:translateY(0)}
 #menuTab button{width:100%;display:flex;align-items:center;gap:11px;
   padding:13px 12px;margin-top:6px;background:#ffffff08;color:#fff;
@@ -372,13 +368,13 @@ select.field option{
 }
 
 /* ===== BORDER AVATAR ===== */
-.avatar-wrap{position:relative;width:150px;height:150px;margin:0 auto 18px;
-  display:grid;place-items:center}
-.avatar-wrap img{width:132px;height:132px;border-radius:50%;
+.avatar-wrap{position:relative;width:170px;height:170px;margin:0 auto 18px;
+  display:grid;place-items:center;background:#ffffff08;border-radius:50%}
+.avatar-wrap img{width:154px;height:154px;border-radius:50%;
   object-fit:cover}
 .avatar-wrap::before{content:"";position:absolute;inset:0;border-radius:50%;
-  -webkit-mask:radial-gradient(circle,transparent 68px,#000 69px);
-  mask:radial-gradient(circle,transparent 68px,#000 69px)}
+  -webkit-mask:radial-gradient(circle,transparent 78px,#000 79px);
+  mask:radial-gradient(circle,transparent 78px,#000 79px)}
 .avatar-wrap.border-crimson::before{
   background:conic-gradient(#ff2e43,transparent 35%,#ff7582 60%,transparent 80%,#ff2e43);
   animation:putar 5s linear infinite}
@@ -391,13 +387,13 @@ select.field option{
 .avatar-wrap.border-crimson-leaf::before{
   background:none;animation:none}
 .avatar-wrap.border-crimson-leaf::after{content:"";position:absolute;
-  inset:-32px;pointer-events:none;
+  inset:-24px;pointer-events:none;
   background:url("border-moon.png") center/contain no-repeat;
   animation:bulanGoyang 5s ease-in-out infinite}
-  @keyframes bulanGoyang{
-  0%,100%{transform:rotate(-3deg) translateY(0);
+@keyframes bulanGoyang{
+  0%,100%{transform:rotate(-3deg) translateY(-8px);
     filter:drop-shadow(0 0 6px #c4002b88)}
-  50%{transform:rotate(3deg) translateY(-5px);
+  50%{transform:rotate(3deg) translateY(-13px);
     filter:drop-shadow(0 0 18px #ff2e4dcc)}
 }
 .border-picker{display:flex;gap:10px;justify-content:center;margin:14px 0}
@@ -438,7 +434,6 @@ select.field option{
   background:#160c11aa;border:1px solid #ff405344;border-right:0;
   border-radius:10px 0 0 10px;display:none}
 #swipeHint.show{display:block}
-.avatar-wrap{background:#ffffff08;border-radius:50%}
 .menu-head img{background:#ffffff14}
 .chat-msg .no-avatar{width:34px;height:34px;border-radius:50%;
   background:#ffffff14;flex-shrink:0}

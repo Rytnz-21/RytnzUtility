@@ -389,7 +389,7 @@ select.field option{
 .avatar-wrap.border-crimson-leaf::after{content:"";position:absolute;
   inset:-24px;pointer-events:none;
   background:url("border-moon.png") center/contain no-repeat;
-  transform:translateY(-16px);
+  transform:translateY(-10px);
   animation:bulanCahaya 3s ease-in-out infinite}
 @keyframes bulanCahaya{
   0%,100%{filter:drop-shadow(0 0 4px #c4002b66)}

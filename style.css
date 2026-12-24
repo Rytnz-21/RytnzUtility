@@ -389,12 +389,11 @@ select.field option{
 .avatar-wrap.border-crimson-leaf::after{content:"";position:absolute;
   inset:-24px;pointer-events:none;
   background:url("border-moon.png") center/contain no-repeat;
-  animation:bulanGoyang 5s ease-in-out infinite}
-@keyframes bulanGoyang{
-  0%,100%{transform:rotate(-3deg) translateY(-16px);
-    filter:drop-shadow(0 0 6px #c4002b88)}
-  50%{transform:rotate(3deg) translateY(-21px);
-    filter:drop-shadow(0 0 18px #ff2e4dcc)}
+  transform:translateY(-16px);
+  animation:bulanCahaya 3s ease-in-out infinite}
+@keyframes bulanCahaya{
+  0%,100%{filter:drop-shadow(0 0 4px #c4002b66)}
+  50%{filter:drop-shadow(0 0 18px #ff2e4dcc)}
 }
 /* ===== GLOBAL CHAT ===== */
 #chatPanel{position:fixed;inset:0;z-index:55;display:flex;

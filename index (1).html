@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08060a">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css?v=2">
+<title>Rytnz Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+
+<style>
+html,body{overscroll-behavior:none}
+#intro{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle,#294b50,#0e2025 70%);animation:pergi .9s ease 3.5s forwards}
+#intro img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid #fff;animation:muncul .9s cubic-bezier(.2,.8,.2,1) both,cahaya 2s ease-in-out infinite}
+#intro span{display:flex;font-family:'Cinzel',serif;font-size:32px;font-weight:700}
+#intro i{font-style:normal;padding:0 1px;animation:huruf .9s cubic-bezier(.2,.8,.2,1) both}
+.profile-card h1,.brand{font-family:'Cinzel',serif}
+@keyframes muncul{from{opacity:0;transform:scale(.4)}}
+@keyframes huruf{from{opacity:0;transform:translateY(18px) scale(1.25);filter:blur(10px)}60%{text-shadow:0 0 18px #8fd8e0}}
+@keyframes cahaya{50%{box-shadow:0 0 45px #8fd8e099}}
+@keyframes pergi{to{opacity:0;transform:scale(1.08);visibility:hidden}}
+.profile-card .avatar{animation:melayang 4s ease-in-out infinite;box-shadow:0 0 35px #8fd8e066}
+@keyframes melayang{50%{transform:translateY(-8px)}}
+.profile-card .stack>*{animation:tombol .6s ease 3.9s backwards}
+.profile-card .stack>:nth-child(2){animation-delay:4.05s}
+.profile-card .stack>:nth-child(3){animation-delay:4.2s}
+@keyframes tombol{from{opacity:0;transform:translateY(18px)}}
+</style>
+
+<style>
+body{background:radial-gradient(ellipse at 50% -10%,#6e0b14,transparent 60%),radial-gradient(ellipse at 100% 100%,#3a060c,transparent 55%),#08060a;background-attachment:fixed}
+#intro{background:radial-gradient(circle,#4a070f,#060406 70%)}
+#intro i{color:#fff4ee}
+@keyframes huruf{from{opacity:0;transform:translateY(18px) scale(1.25);filter:blur(10px)}60%{text-shadow:0 0 20px #ff3b4e}}
+@keyframes cahaya{50%{box-shadow:0 0 55px #ff2439aa}}
+#intro img{border-color:#e0303f}
+.glass{position:relative;border:1px solid transparent;background:linear-gradient(165deg,#1c0d12ee,#0d090eee) padding-box,linear-gradient(150deg,#ff4053,#ff405318 35%,#ffffff10 65%,#d9a86a99) border-box;box-shadow:0 30px 80px #000b,0 0 60px #a3101f33}
+.ring{position:relative;width:156px;height:156px;margin:0 auto 22px;display:grid;place-items:center;animation:melayang 4s ease-in-out infinite}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff2e43,transparent 30%,#e2b577 55%,transparent 75%,#ff2e43);-webkit-mask:radial-gradient(circle,transparent 72px,#000 73px);mask:radial-gradient(circle,transparent 72px,#000 73px);animation:putar 5s linear infinite}
+.profile-card .ring .avatar{width:136px;height:136px;margin:0;border:0;animation:none;box-shadow:0 0 40px #ff24394d}
+@keyframes putar{to{transform:rotate(360deg)}}
+.profile-card h1{font-size:34px;letter-spacing:2px;background:linear-gradient(100deg,#fff 35%,#ff6675 50%,#fff 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilau 6s linear infinite}
+@keyframes kilau{from{background-position:100% 0}to{background-position:-150% 0}}
+h2,h3{font-family:'Cinzel',serif;letter-spacing:.5px}
+.muted,.item p,.status,.footer{color:#bfa9ad}
+.btn{background:linear-gradient(135deg,#d51f33,#7d0b18);color:#fff;border-color:#ff6b7a55;box-shadow:0 8px 24px #b0102444;letter-spacing:.5px}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:#ffffff0a;border-color:#ffffff26;box-shadow:none}
+.field{background:#ffffff0a;border-color:#ffffff1f;outline:none;transition:.3s}
+.field:focus{border-color:#ff4053;box-shadow:0 0 0 4px #ff405326}
+.item{background:linear-gradient(160deg,#ffffff12,#ffffff05);border-color:#ffffff17;transition:.35s;animation:kartu .6s cubic-bezier(.2,.8,.2,1) backwards}
+.item:nth-child(2){animation-delay:.08s}
+.item:nth-child(3){animation-delay:.16s}
+.item:nth-child(n+4){animation-delay:.24s}
+.item:hover,.item:active{transform:translateY(-4px);border-color:#ff405399;box-shadow:0 12px 30px #b0102455}
+.item i{color:#ff5566;filter:drop-shadow(0 0 8px #ff243988)}
+@keyframes kartu{from{opacity:0;transform:translateY(22px) scale(.95)}}
+.banner{border:1px solid #ff405344}
+.petal{position:fixed;top:-20px;width:11px;height:15px;border-radius:12px 0;background:linear-gradient(#e02a3d,#7a0915);pointer-events:none;z-index:5;opacity:.6;animation:gugur linear infinite}
+@keyframes gugur{to{transform:translate(60px,110vh) rotate(420deg)}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
+</style>
+
+<style>
+.tools-catalog{margin-top:42px;padding-top:28px;border-top:1px solid #ffffff20}
+.tools-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.tools-heading h2{margin-bottom:5px}
+.tools-heading .muted{margin:0}
+.tools-count{font-size:11px;color:#ff9aa5;border:1px solid #ff53664a;padding:6px 10px;border-radius:20px;white-space:nowrap}
+.tool-card{width:100%;text-align:left;color:#fff;cursor:pointer;min-height:150px}
+.tool-card .tool-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:#ff34451c;border:1px solid #ff526344;margin-bottom:13px}
+.tool-card .tool-icon i{font-size:19px;margin:0}
+.tool-card .tool-category{display:inline-block;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#ff9aa5;margin-bottom:8px}
+.tool-card h3{font-size:15px;margin-bottom:6px}
+.tool-card p{margin:0}
+.tool-viewer{position:fixed;inset:0;z-index:1000;background:#08060a;display:flex;flex-direction:column;padding:10px;gap:10px}
+.tool-viewer-bar{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px}
+.tool-viewer-name{display:flex;align-items:center;gap:10px;font-weight:600;min-width:0}
+.tool-viewer-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toolFrame{display:block;width:100%;height:100%;flex:1;min-height:0;border:1px solid #ffffff22;border-radius:15px;background:#fff}
+@media(max-width:520px){.tools-heading h2{font-size:23px}.tool-viewer{padding:7px}}
+</style>
+</head>
+
+<body>
+<div id="intro">
+  <img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg" alt="">
+  <span aria-label="Rytnz Tools"><i style="animation-delay:0.80s">R</i><i style="animation-delay:0.92s">y</i><i style="animation-delay:1.04s">t</i><i style="animation-delay:1.16s">n</i><i style="animation-delay:1.28s">z</i><i>&nbsp;</i><i style="animation-delay:1.52s">T</i><i style="animation-delay:1.64s">o</i><i style="animation-delay:1.76s">o</i><i style="animation-delay:1.88s">l</i><i style="animation-delay:2.00s">s</i></span>
+</div>
+
+<section class="page" id="profile">
+  <div class="profile-card glass">
+    <video class="banner" id="banner" autoplay muted loop playsinline preload="auto" disablepictureinpicture hidden></video>
+    <div class="ring"><img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg" class="avatar" alt="Profile"></div>
+    <h1>Rytnz Tools</h1>
+    <p class="muted">Follow my Instagram and<br>let's connect on WhatsApp.</p>
+    <div class="stack">
+      <a class="btn" href="https://instagram.com/rytnzzz8" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i>Instagram</a>
+      <a class="btn" href="https://wa.me/628987665650" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a>
+      <button class="btn ghost" onclick="showPage('listing')">Main Interface</button>
+    </div>
+    <div class="footer">© 2026 Rytnz Web</div>
+  </div>
+</section>
+
+<section class="page" id="listing">
+  <div class="listing-wrapper glass">
+    <header class="topbar">
+      <div class="brand"><img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg" alt="">Rytnz Web</div>
+      <button class="btn ghost" onclick="showPage('profile')">Back</button>
+    </header>
+
+    <h2>Main Interface.</h2>
+    <p class="muted">Explore my collections and listings.</p>
+    <input class="field" id="search" type="search" placeholder="Search listings..." oninput="render()">
+    <button class="btn ghost back" id="up" onclick="openCategory(null)" hidden>Semua kategori</button>
+    <h3 id="folder" hidden></h3>
+    <div class="grid" id="grid"></div>
+    <p class="status" id="status">Loading...</p>
+
+    <section class="tools-catalog" id="toolsCatalog">
+      <div class="tools-heading">
+        <div>
+          <h2>Interactive Tools.</h2>
+          <p class="muted">Use browser-based utilities and converters.</p>
+        </div>
+        <span class="tools-count" id="toolsCount">0 tools</span>
+      </div>
+      <input class="field" id="toolSearch" type="search" placeholder="Search tools..." autocomplete="off">
+      <div class="grid" id="toolsGrid"></div>
+      <p class="status" id="toolsStatus">Loading tools...</p>
+    </section>
+  </div>
+</section>
+
+<!-- ===== LOGIN & SET USERNAME ===== -->
+<section class="page active" id="auth">
+  <div class="profile-card glass auth-card">
+    <img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg"
+      class="avatar" alt="">
+    <h1>Rytnz Tools</h1>
+    <p class="muted" id="authText">
+      Login dulu buat masuk dan ikut global chat.
+    </p>
+
+    <div id="loginBox">
+      <button class="btn loginBtn" id="loginBtn" type="button">
+        <i class="fa-brands fa-google"></i>Login dengan Google
+      </button>
+      <div class="form-msg" id="loginMsg"></div>
+    </div>
+
+    <div id="setupBox" hidden>
+      <label class="field-label" for="setupUsername">
+        Pilih username
+      </label>
+      <input class="field" id="setupUsername" maxlength="20"
+        placeholder="3-20 karakter" autocomplete="off">
+      <div class="form-msg" id="setupMsg"></div>
+      <button class="btn" id="setupBtn" type="button"
+        style="width:100%">
+        Simpan &amp; Masuk
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROFIL PERSONAL ===== -->
+<section class="page" id="myprofile">
+  <div class="profile-card glass auth-card">
+    <div class="avatar-wrap" id="myAvatarWrap">
+      <img id="myAvatar" alt="">
+    </div>
+    <h2 id="myUsername" style="margin-bottom:6px">-</h2>
+    <div id="myTag"></div>
+
+    <label class="field-label" for="editUsername">Username</label>
+    <input class="field" id="editUsername" maxlength="20"
+      autocomplete="off">
+
+    <label class="field-label">Foto profil</label>
+    <label class="btn ghost" for="avatarInput"
+      style="cursor:pointer">
+      <i class=" fa-image"></i>Ganti foto
+    </label>
+    <input type="file" id="avatarInput"
+      accept="image/*" hidden>
+
+    <label class="field-label">Border avatar</label>
+    <div class="border-picker" id="borderPicker">
+      <button type="button" data-border="none">Polos</button>
+      <button type="button" data-border="crimson">Crimson</button>
+      <button type="button" data-border="gold">Gold</button>
+      <button type="button" data-border="sakura">Sakura</button>
+      <button type="button" data-border="crimson-leaf"
+        id="ownerBorderBtn">🍂 Owner</button>
+    </div>
+
+    <div class="form-msg" id="profileMsg"></div>
+    <div class="stack">
+      <button class="btn" id="saveProfileBtn" type="button">
+        Simpan
+      </button>
+      <button class="btn ghost" id="backProfileBtn" type="button">
+        Kembali
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU GARIS TIGA ===== -->
+<button id="menuBtn" type="button" aria-label="Menu">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<nav id="menuTab">
+  <div class="menu-head">
+    <img id="menuAvatar" alt="">
+    <div>
+      <b id="menuUsername">-</b>
+      <span id="menuRole">Member</span>
+    </div>
+  </div>
+  <button type="button" id="menuHome">
+    <i class="fa-solid fa-house"></i>Beranda
+  </button>
+  <button type="button" id="menuMain">
+    <i class="fa-solid fa-table-cells-large"></i>Main Interface
+  </button>
+  <button type="button" id="menuProfile">
+    <i class="fa-solid fa-user"></i>Profil Saya
+  </button>
+  <button type="button" id="menuChat">
+    <i class="fa-solid fa-comments"></i>Global Chat
+  </button>
+  <button type="button" id="menuLogout">
+    <i class="fa-solid fa-right-from-bracket"></i>Keluar
+  </button>
+</nav>
+
+<!-- ===== GLOBAL CHAT ===== -->
+<div id="swipeHint">CHAT ←</div>
+
+<aside id="chatPanel">
+  <div class="chat-head">
+    <button class="btn ghost" id="closeChat" type="button"
+      style="padding:9px 13px">
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+    <div>
+      <h3>Global Chat</h3>
+      <span>Semua yang login bisa baca dan kirim</span>
+    </div>
+  </div>
+  <div id="chatList"></div>
+  <form class="chat-form" id="chatForm">
+    <input class="field" id="chatInput" maxlength="500"
+      placeholder="Tulis pesan..." autocomplete="off">
+    <button class="btn" type="submit">
+      <i class="fa-solid fa-paper-plane"></i>
+    </button>
+  </form>
+</aside>
+
+<div id="toolViewer" class="tool-viewer" hidden>
+  <div class="tool-viewer-bar">
+    <div class="tool-viewer-name"><i class="fa-solid fa-wand-magic-sparkles"></i><span id="toolViewerTitle">Tool</span></div>
+    <button class="btn ghost" id="closeTool" type="button"><i class="fa-solid fa-xmark"></i> Close</button>
+  </div>
+  <iframe id="toolFrame" title="Rytnz Interactive Tool" sandbox="allow-scripts allow-forms allow-downloads allow-modals" referrerpolicy="no-referrer"></iframe>
+</div>
+
+<script>
+window.addEventListener("error", e => {
+  alert("ERROR: " + e.message + "\n" +
+    (e.filename || "").split("/").pop() + " baris " + e.lineno);
+});
+</script>
+
+<script src="diag.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="auth.js?v=2"></script>
+
+<script>
+let items = [], loaded = false;
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+  window.scrollTo(0, 0);
+}
+
+let categories = {};
+let current = null;
+
+function openCategory(key) {
+  current = key;
+  $("search").value = "";
+  render();
+}
+
+function folderCard([key, name]) {
+  const total = items.filter(i => i.category === key).length;
+  return el("button", { className: "item folder", onclick: () => openCategory(key) },
+    el("i", { className: "fa-solid " + (icons[key] || "fa-folder") }),
+    el("h3", { textContent: name }),
+    el("p", { textContent: total + " item" }));
+}
+
+function render() {
+  if (!loaded) return;
+  const q = $("search").value.trim().toLowerCase();
+  const showFolders = !current && !q;
+  const found = items.filter(i => i.category !== "banner"
+    && (!current || i.category === current)
+    && (i.title + " " + i.description).toLowerCase().includes(q));
+
+  $("up").hidden = $("folder").hidden = !current;
+  $("folder").textContent = categories[current] || "";
+  $("grid").replaceChildren(...(showFolders ? Object.entries(categories).map(folderCard) : found.map(card)));
+  $("status").textContent = showFolders || found.length ? "" : "Belum ada isi.";
+}
+
+async function load() {
+  const { data, error } = await fetchListings();
+  if (error) {
+    $("status").textContent = "Gagal memuat: " + error.message;
+    return;
+  }
+
+  const folders = await fetchFolders();
+  if (folders.error) {
+    $("status").textContent = "Gagal memuat: " + folders.error.message;
+    return;
+  }
+
+  categories = Object.fromEntries(folders.data.filter(f => f.id !== "banner").map(f => [f.id, f.name]));
+  items = data;
+  loaded = true;
+  render();
+
+  const banner = data.find(i => i.category === "banner" && i.video_url);
+  if (banner) {
+    $("banner").muted = true;
+    $("banner").src = banner.video_url;
+    $("banner").hidden = false;
+    $("banner").play().catch(() => {});
+  }
+}
+
+// =============================================
+// INTERACTIVE TOOLS
+// =============================================
+
+let publishedTools = [];
+
+function validToolIcon(value) {
+  return /^[a-z0-9-]{1,60}$/i.test(value || "") ? value : "fa-toolbox";
+}
+
+function renderTools() {
+  const query = $("toolSearch").value.trim().toLowerCase();
+
+  const filtered = publishedTools.filter(t =>
+    (t.title + " " + (t.description || "") + " " + (t.category || "")).toLowerCase().includes(query)
+  );
+
+  const grid = $("toolsGrid");
+
+  grid.replaceChildren(...filtered.map(tool => {
+    const button = el("button", {
+      className: "item tool-card",
+      type: "button",
+      onclick: () => openTool(tool)
+    });
+
+    const iconWrap = el("span", { className: "tool-icon" },
+      el("i", { className: "fa-solid " + validToolIcon(tool.icon) })
+    );
+
+    button.append(
+      iconWrap,
+      el("span", { className: "tool-category", textContent: tool.category || "Utility" }),
+      el("h3", { textContent: tool.title }),
+      el("p", { textContent: tool.description || "Interactive browser tool." })
+    );
+
+    return button;
+  }));
+
+  $("toolsCount").textContent = publishedTools.length + (publishedTools.length === 1 ? " tool" : " tools");
+  $("toolsStatus").textContent = filtered.length
+    ? ""
+    : (query ? "Tool tidak ditemukan." : "Belum ada tools yang dipublikasikan.");
+}
+
+async function loadTools() {
+  const status = $("toolsStatus");
+
+  try {
+    const { data, error } = await db.from("tools")
+      .select("id,title,description,category,icon,file_url")
+      .eq("is_published", true)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    publishedTools = data || [];
+    renderTools();
+  } catch (error) {
+    status.textContent = "Tools belum dapat dimuat. Pastikan tabel tools dan SQL setup sudah dibuat di Supabase.";
+    console.error("Tools load error:", error);
+  }
+}
+
+// Membuka file sebagai dokumen HTML, bukan menampilkan raw source.
+async function openTool(tool) {
+  let url;
+
+  try {
+    url = new URL(tool.file_url);
+  } catch {
+    return;
+  }
+
+  // Hanya izinkan file dari Supabase project website ini.
+  if (url.protocol !== "https:" || url.hostname !== "kskluhjwmdxntstutddr.supabase.co") {
+    return;
+  }
+
+  const viewer = $("toolViewer");
+  const frame = $("toolFrame");
+
+  $("toolViewerTitle").textContent = tool.title || "Interactive Tool";
+  viewer.hidden = false;
+  document.body.style.overflow = "hidden";
+
+  frame.srcdoc = '<!doctype html><html lang="id"><body style="font:16px Arial;padding:24px;color:#333">Memuat tool...</body></html>';
+
+  try {
+    const response = await fetch(url.href, {
+      method: "GET",
+      mode: "cors",
+      credentials: "omit"
+    });
+
+    if (!response.ok) throw new Error("HTTP " + response.status);
+
+    let html = await response.text();
+
+    if (!html.trim()) throw new Error("File HTML kosong.");
+
+    // Menjaga agar asset relatif tetap mengarah ke folder Storage tool.
+    const base = '<base href="' +
+      url.href.replace(/&/g, "&amp;").replace(/"/g, "&quot;") +
+      '">';
+
+    if (/<head\b[^>]*>/i.test(html)) {
+      html = html.replace(/<head\b[^>]*>/i, match => match + base);
+    } else {
+      html = '<!doctype html><html><head>' + base + '</head><body>' + html + '</body></html>';
+    }
+
+    frame.srcdoc = html;
+
+  } catch (error) {
+    console.error("Tool load error:", error);
+
+    const detail = String(error.message || error).replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c]));
+
+    frame.srcdoc = `
+      <!doctype html>
+      <html lang="id">
+      <meta charset="utf-8">
+      <body style="font:15px Arial;padding:24px;color:#222">
+        <h2>Tool gagal dibuka</h2>
+        <p>Browser tidak dapat membaca file HTML dari Storage.</p>
+        <p>Pastikan bucket <b>tool-files</b> bersifat public dan file dapat diakses.</p>
+        <p>Detail: ${detail}</p>
+      </body>
+      </html>
+    `;
+  }
+}
+
+function closeTool() {
+  $("toolFrame").srcdoc = "";
+  $("toolViewer").hidden = true;
+  document.body.style.overflow = "";
+}
+
+$("toolSearch").addEventListener("input", renderTools);
+$("closeTool").addEventListener("click", closeTool);
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("toolViewer").hidden) closeTool();
+});
+
+load();
+loadTools();
+</script>
+
+<audio id="lagu" src="lagu.mp3" loop></audio>
+<button id="musik" class="btn ghost" style="position:fixed;right:16px;bottom:16px;z-index:9">🔇</button>
+
+<script>
+const lagu = document.getElementById("lagu");
+const tombol = document.getElementById("musik");
+
+lagu.onplay = () => tombol.textContent = "🔊";
+lagu.onpause = () => tombol.textContent = "🔇";
+
+const mulai = () => lagu.play().catch(() => {});
+
+document.addEventListener("click", e => {
+  if (e.target !== tombol) mulai();
+}, { once: true });
+
+tombol.onclick = () => lagu.paused ? mulai() : lagu.pause();
+mulai();
+</script>
+
+<script>
+for (let n = 0; n < 12; n++) {
+  const p = document.createElement("span");
+  p.className = "petal";
+  p.style.left = Math.random() * 95 + "%";
+  p.style.animationDuration = 7 + Math.random() * 7 + "s";
+  p.style.animationDelay = -Math.random() * 14 + "s";
+  document.body.append(p);
+}
+</script>
+</body>
+</html>

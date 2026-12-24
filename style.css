@@ -391,19 +391,11 @@ select.field option{
   background:url("border-moon.png") center/contain no-repeat;
   animation:bulanGoyang 5s ease-in-out infinite}
 @keyframes bulanGoyang{
-  0%,100%{transform:rotate(-3deg) translateY(-8px);
+  0%,100%{transform:rotate(-3deg) translateY(-16px);
     filter:drop-shadow(0 0 6px #c4002b88)}
-  50%{transform:rotate(3deg) translateY(-13px);
+  50%{transform:rotate(3deg) translateY(-21px);
     filter:drop-shadow(0 0 18px #ff2e4dcc)}
 }
-.border-picker{display:flex;gap:10px;justify-content:center;margin:14px 0}
-.border-picker button{width:52px;height:52px;border-radius:50%;
-  background:#ffffff08;border:1px solid #ffffff22;cursor:pointer;
-  color:#bfa9ad;font-size:10px}
-.border-picker button.on{border-color:#ff4053;
-  box-shadow:0 0 0 3px #ff405333;color:#fff}
-.border-picker button:disabled{opacity:.35;cursor:not-allowed}
-
 /* ===== GLOBAL CHAT ===== */
 #chatPanel{position:fixed;inset:0;z-index:55;display:flex;
   flex-direction:column;background:#08060af5;backdrop-filter:blur(14px);

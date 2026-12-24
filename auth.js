@@ -41,6 +41,7 @@ $("loginBtn").addEventListener("click", async () => {
 // Tampilkan alasan kalau login gagal setelah balik dari Google
 db.auth.initialize().then(({ error }) => {
   if (error) $("loginMsg").textContent = "Login gagal: " + error.message;
+  checkAuth();
 });
 
 async function checkAuth() {
@@ -121,7 +122,7 @@ $("setupBtn").addEventListener("click", async () => {
 function applyProfile() {
   selectedBorder = myProfile.border || "none";
 
-   setAvatar($("menuAvatar"), myProfile);
+  setAvatar($("menuAvatar"), myProfile);
   $("menuUsername").textContent = myProfile.username;
   $("menuRole").textContent =
     myProfile.role === "owner" ? "Owner" : "Member";
@@ -253,8 +254,6 @@ $("menuLogout").addEventListener("click", async () => {
 db.auth.onAuthStateChange((event) => {
   if (event === "SIGNED_IN") checkAuth();
 });
-
-checkAuth();
 
 // ===== GLOBAL CHAT =====
 let chatLoaded = false;

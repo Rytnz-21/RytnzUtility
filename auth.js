@@ -391,4 +391,3 @@ document.addEventListener("touchend", e => {
     panel.style.transform = "";
   }
 });
-</script>

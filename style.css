@@ -334,13 +334,13 @@ select.field option{
 .form-msg.ok{color:#83d9b5}
 
 /* ===== MENU GARIS TIGA ===== */
-#menuBtn{position:fixed;top:0;right:0;z-index:60;width:52px;height:52px;
+#menuBtn{position:absolute;top:14px;right:14px;z-index:60;width:52px;height:52px;
   display:none;place-items:center;background:#160c11cc;
   border:0;border-left:1px solid #ff405344;
   border-bottom:1px solid #ff405344;border-radius:0 0 0 14px;
   color:#fff;font-size:19px;cursor:pointer;backdrop-filter:blur(10px)}
 #menuBtn.show{display:grid}
-#menuTab{position:fixed;top:0;right:0;z-index:59;width:min(260px,80vw);
+#menuTab{position:absolute;top:0;right:0;z-index:59;
   padding:64px 14px 16px;background:linear-gradient(180deg,#1c0d12f2,#0d090ef2);
   border-left:1px solid #ff405344;border-bottom:1px solid #ff405344;
   border-radius:0 0 0 18px;box-shadow:0 25px 60px #000a;
@@ -389,17 +389,16 @@ select.field option{
   background:conic-gradient(#ffb7c9,transparent 35%,#ff8fab 60%,transparent 80%,#ffb7c9);
   animation:putar 5s linear infinite}
 .avatar-wrap.border-crimson-leaf::before{
-  background:conic-gradient(#2a0007,#7a0016 18%,#e0113a 32%,#3d000c 50%,#8f001c 68%,#ff2e4d 82%,#2a0007);
-  animation:putar 7s linear infinite;
-  filter:drop-shadow(0 0 14px #c4002bcc)}
+  background:none;animation:none}
 .avatar-wrap.border-crimson-leaf::after{content:"";position:absolute;
-  width:38px;height:38px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 78 Q20 95 8 72 Q32 62 50 78Z' fill='%2314351f'/%3E%3Cpath d='M50 78 Q80 95 92 72 Q68 62 50 78Z' fill='%231c4a2a'/%3E%3Cg fill='%235c000f' stroke='%232a0007' stroke-width='2'%3E%3Ccircle cx='50' cy='26' r='19'/%3E%3Ccircle cx='73' cy='43' r='19'/%3E%3Ccircle cx='64' cy='69' r='19'/%3E%3Ccircle cx='36' cy='69' r='19'/%3E%3Ccircle cx='27' cy='43' r='19'/%3E%3C/g%3E%3Cg fill='%239e0020' stroke='%233d000c' stroke-width='2'%3E%3Ccircle cx='50' cy='36' r='14'/%3E%3Ccircle cx='63' cy='52' r='14'/%3E%3Ccircle cx='50' cy='64' r='14'/%3E%3Ccircle cx='37' cy='52' r='14'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='15' fill='%23c4002b' stroke='%235c000f' stroke-width='2'/%3E%3Cpath d='M50 42 a8 8 0 1 1 -8 8 a5 5 0 1 0 5-5' fill='none' stroke='%234d000d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
-  filter:drop-shadow(0 0 8px #ff2e4d99);
-  animation:daunMuter 7s linear infinite}
-  @keyframes daunMuter{
-  from{transform:rotate(0) translateY(-72px) rotate(0)}
-  to{transform:rotate(360deg) translateY(-72px) rotate(-360deg)}
+  inset:-32px;pointer-events:none;
+  background:url("border-moon.png") center/contain no-repeat;
+  animation:bulanGoyang 5s ease-in-out infinite}
+  @keyframes bulanGoyang{
+  0%,100%{transform:rotate(-3deg) translateY(0);
+    filter:drop-shadow(0 0 6px #c4002b88)}
+  50%{transform:rotate(3deg) translateY(-5px);
+    filter:drop-shadow(0 0 18px #ff2e4dcc)}
 }
 .border-picker{display:flex;gap:10px;justify-content:center;margin:14px 0}
 .border-picker button{width:52px;height:52px;border-radius:50%;

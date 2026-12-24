@@ -147,7 +147,7 @@ h2,h3{font-family:'Cinzel',serif;letter-spacing:.5px}
     </p>
 
     <div id="loginBox">
-      <button class="btn" id="loginBtn" type="button">
+      <button class="btn loginBtn" id="loginBtn" type="button" onclick="alert('klik jalan')">
         <i class="fa-brands fa-google"></i>Login dengan Google
       </button>
     </div>
@@ -271,6 +271,13 @@ h2,h3{font-family:'Cinzel',serif;letter-spacing:.5px}
   </div>
   <iframe id="toolFrame" title="Rytnz Interactive Tool" sandbox="allow-scripts allow-forms allow-downloads allow-modals" referrerpolicy="no-referrer"></iframe>
 </div>
+
+<script>
+window.addEventListener("error", e => {
+  alert("ERROR: " + e.message + "\n" +
+    (e.filename || "").split("/").pop() + " baris " + e.lineno);
+});
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,6 +10,7 @@
 <link rel="stylesheet" href="style.css">
 <title>Rytnz Web</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+
 <style>
 html,body{overscroll-behavior:none}
 #intro{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle,#294b50,#0e2025 70%);animation:pergi .9s ease 3.5s forwards}
@@ -27,6 +29,7 @@ html,body{overscroll-behavior:none}
 .profile-card .stack>:nth-child(3){animation-delay:4.2s}
 @keyframes tombol{from{opacity:0;transform:translateY(18px)}}
 </style>
+
 <style>
 body{background:radial-gradient(ellipse at 50% -10%,#6e0b14,transparent 60%),radial-gradient(ellipse at 100% 100%,#3a060c,transparent 55%),#08060a;background-attachment:fixed}
 #intro{background:radial-gradient(circle,#4a070f,#060406 70%)}
@@ -49,7 +52,9 @@ h2,h3{font-family:'Cinzel',serif;letter-spacing:.5px}
 .field{background:#ffffff0a;border-color:#ffffff1f;outline:none;transition:.3s}
 .field:focus{border-color:#ff4053;box-shadow:0 0 0 4px #ff405326}
 .item{background:linear-gradient(160deg,#ffffff12,#ffffff05);border-color:#ffffff17;transition:.35s;animation:kartu .6s cubic-bezier(.2,.8,.2,1) backwards}
-.item:nth-child(2){animation-delay:.08s}.item:nth-child(3){animation-delay:.16s}.item:nth-child(n+4){animation-delay:.24s}
+.item:nth-child(2){animation-delay:.08s}
+.item:nth-child(3){animation-delay:.16s}
+.item:nth-child(n+4){animation-delay:.24s}
 .item:hover,.item:active{transform:translateY(-4px);border-color:#ff405399;box-shadow:0 12px 30px #b0102455}
 .item i{color:#ff5566;filter:drop-shadow(0 0 8px #ff243988)}
 @keyframes kartu{from{opacity:0;transform:translateY(22px) scale(.95)}}
@@ -58,28 +63,34 @@ h2,h3{font-family:'Cinzel',serif;letter-spacing:.5px}
 @keyframes gugur{to{transform:translate(60px,110vh) rotate(420deg)}}
 @media(prefers-reduced-motion:reduce){.petal{display:none}}
 </style>
+
 <style>
 .tools-catalog{margin-top:42px;padding-top:28px;border-top:1px solid #ffffff20}
 .tools-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
-.tools-heading h2{margin-bottom:5px}.tools-heading .muted{margin:0}
+.tools-heading h2{margin-bottom:5px}
+.tools-heading .muted{margin:0}
 .tools-count{font-size:11px;color:#ff9aa5;border:1px solid #ff53664a;padding:6px 10px;border-radius:20px;white-space:nowrap}
 .tool-card{width:100%;text-align:left;color:#fff;cursor:pointer;min-height:150px}
 .tool-card .tool-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:#ff34451c;border:1px solid #ff526344;margin-bottom:13px}
 .tool-card .tool-icon i{font-size:19px;margin:0}
 .tool-card .tool-category{display:inline-block;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#ff9aa5;margin-bottom:8px}
-.tool-card h3{font-size:15px;margin-bottom:6px}.tool-card p{margin:0}
+.tool-card h3{font-size:15px;margin-bottom:6px}
+.tool-card p{margin:0}
 .tool-viewer{position:fixed;inset:0;z-index:1000;background:#08060a;display:flex;flex-direction:column;padding:10px;gap:10px}
 .tool-viewer-bar{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px}
-.tool-viewer-name{display:flex;align-items:center;gap:10px;font-weight:600;min-width:0}.tool-viewer-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool-viewer-name{display:flex;align-items:center;gap:10px;font-weight:600;min-width:0}
+.tool-viewer-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #toolFrame{display:block;width:100%;height:100%;flex:1;min-height:0;border:1px solid #ffffff22;border-radius:15px;background:#fff}
 @media(max-width:520px){.tools-heading h2{font-size:23px}.tool-viewer{padding:7px}}
 </style>
 </head>
+
 <body>
 <div id="intro">
   <img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg" alt="">
   <span aria-label="Rytnz Web"><i style="animation-delay:0.80s">R</i><i style="animation-delay:0.92s">y</i><i style="animation-delay:1.04s">t</i><i style="animation-delay:1.16s">n</i><i style="animation-delay:1.28s">z</i><i>&nbsp;</i><i style="animation-delay:1.52s">W</i><i style="animation-delay:1.64s">e</i><i style="animation-delay:1.76s">b</i></span>
 </div>
+
 <section class="page active" id="profile">
   <div class="profile-card glass">
     <video class="banner" id="banner" autoplay muted loop playsinline preload="auto" disablepictureinpicture hidden></video>
@@ -101,6 +112,7 @@ h2,h3{font-family:'Cinzel',serif;letter-spacing:.5px}
       <div class="brand"><img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg" alt="">Rytnz Web</div>
       <button class="btn ghost" onclick="showPage('profile')">Back</button>
     </header>
+
     <h2>Main Interface.</h2>
     <p class="muted">Explore my collections and listings.</p>
     <input class="field" id="search" type="search" placeholder="Search listings..." oninput="render()">
@@ -109,7 +121,6 @@ h2,h3{font-family:'Cinzel',serif;letter-spacing:.5px}
     <div class="grid" id="grid"></div>
     <p class="status" id="status">Loading...</p>
 
-    <!-- KATALOG TOOLS: terpisah dari folder/listing addon -->
     <section class="tools-catalog" id="toolsCatalog">
       <div class="tools-heading">
         <div>
@@ -125,7 +136,6 @@ h2,h3{font-family:'Cinzel',serif;letter-spacing:.5px}
   </div>
 </section>
 
-<!-- Tool viewer terisolasi dari website utama -->
 <div id="toolViewer" class="tool-viewer" hidden>
   <div class="tool-viewer-bar">
     <div class="tool-viewer-name"><i class="fa-solid fa-wand-magic-sparkles"></i><span id="toolViewerTitle">Tool</span></div>
@@ -133,9 +143,11 @@ h2,h3{font-family:'Cinzel',serif;letter-spacing:.5px}
   </div>
   <iframe id="toolFrame" title="Rytnz Interactive Tool" sandbox="allow-scripts allow-forms allow-downloads allow-modals" referrerpolicy="no-referrer"></iframe>
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="common.js"></script>
+
 <script>
 let items = [], loaded = false;
 
@@ -168,6 +180,7 @@ function render() {
   const found = items.filter(i => i.category !== "banner"
     && (!current || i.category === current)
     && (i.title + " " + i.description).toLowerCase().includes(q));
+
   $("up").hidden = $("folder").hidden = !current;
   $("folder").textContent = categories[current] || "";
   $("grid").replaceChildren(...(showFolders ? Object.entries(categories).map(folderCard) : found.map(card)));
@@ -176,18 +189,35 @@ function render() {
 
 async function load() {
   const { data, error } = await fetchListings();
-  if (error) { $("status").textContent = "Gagal memuat: " + error.message; return; }
+  if (error) {
+    $("status").textContent = "Gagal memuat: " + error.message;
+    return;
+  }
+
   const folders = await fetchFolders();
-  if (folders.error) { $("status").textContent = "Gagal memuat: " + folders.error.message; return; }
+  if (folders.error) {
+    $("status").textContent = "Gagal memuat: " + folders.error.message;
+    return;
+  }
+
   categories = Object.fromEntries(folders.data.filter(f => f.id !== "banner").map(f => [f.id, f.name]));
-  items = data; loaded = true; render();
+  items = data;
+  loaded = true;
+  render();
+
   const banner = data.find(i => i.category === "banner" && i.video_url);
-  if (banner) { $("banner").muted = true; $("banner").src = banner.video_url; $("banner").hidden = false; $("banner").play().catch(() => {}); }
+  if (banner) {
+    $("banner").muted = true;
+    $("banner").src = banner.video_url;
+    $("banner").hidden = false;
+    $("banner").play().catch(() => {});
+  }
 }
 
 // =============================================
-// INTERACTIVE TOOLS - data terpisah dari listings
+// INTERACTIVE TOOLS
 // =============================================
+
 let publishedTools = [];
 
 function validToolIcon(value) {
@@ -196,32 +226,51 @@ function validToolIcon(value) {
 
 function renderTools() {
   const query = $("toolSearch").value.trim().toLowerCase();
+
   const filtered = publishedTools.filter(t =>
     (t.title + " " + (t.description || "") + " " + (t.category || "")).toLowerCase().includes(query)
   );
+
   const grid = $("toolsGrid");
+
   grid.replaceChildren(...filtered.map(tool => {
-    const button = el("button", { className: "item tool-card", type: "button", onclick: () => openTool(tool) });
-    const iconWrap = el("span", { className: "tool-icon" }, el("i", { className: "fa-solid " + validToolIcon(tool.icon) }));
-    button.append(iconWrap,
+    const button = el("button", {
+      className: "item tool-card",
+      type: "button",
+      onclick: () => openTool(tool)
+    });
+
+    const iconWrap = el("span", { className: "tool-icon" },
+      el("i", { className: "fa-solid " + validToolIcon(tool.icon) })
+    );
+
+    button.append(
+      iconWrap,
       el("span", { className: "tool-category", textContent: tool.category || "Utility" }),
       el("h3", { textContent: tool.title }),
       el("p", { textContent: tool.description || "Interactive browser tool." })
     );
+
     return button;
   }));
+
   $("toolsCount").textContent = publishedTools.length + (publishedTools.length === 1 ? " tool" : " tools");
-  $("toolsStatus").textContent = filtered.length ? "" : (query ? "Tool tidak ditemukan." : "Belum ada tools yang dipublikasikan.");
+  $("toolsStatus").textContent = filtered.length
+    ? ""
+    : (query ? "Tool tidak ditemukan." : "Belum ada tools yang dipublikasikan.");
 }
 
 async function loadTools() {
   const status = $("toolsStatus");
+
   try {
     const { data, error } = await db.from("tools")
       .select("id,title,description,category,icon,file_url")
       .eq("is_published", true)
       .order("created_at", { ascending: false });
+
     if (error) throw error;
+
     publishedTools = data || [];
     renderTools();
   } catch (error) {
@@ -230,44 +279,119 @@ async function loadTools() {
   }
 }
 
-function openTool(tool) {
-  // URL hanya boleh dari HTTPS dan host Supabase project yang digunakan.
+// Membuka file sebagai dokumen HTML, bukan menampilkan raw source.
+async function openTool(tool) {
   let url;
-  try { url = new URL(tool.file_url); } catch { return; }
-  if (url.protocol !== "https:" || url.hostname !== "kskluhjwmdxntstutddr.supabase.co") return;
-  $("toolViewerTitle").textContent = tool.title;
-  $("toolFrame").src = url.href;
-  $("toolViewer").hidden = false;
+
+  try {
+    url = new URL(tool.file_url);
+  } catch {
+    return;
+  }
+
+  // Hanya izinkan file dari Supabase project website ini.
+  if (url.protocol !== "https:" || url.hostname !== "kskluhjwmdxntstutddr.supabase.co") {
+    return;
+  }
+
+  const viewer = $("toolViewer");
+  const frame = $("toolFrame");
+
+  $("toolViewerTitle").textContent = tool.title || "Interactive Tool";
+  viewer.hidden = false;
   document.body.style.overflow = "hidden";
+
+  frame.srcdoc = '<!doctype html><html lang="id"><body style="font:16px Arial;padding:24px;color:#333">Memuat tool...</body></html>';
+
+  try {
+    const response = await fetch(url.href, {
+      method: "GET",
+      mode: "cors",
+      credentials: "omit"
+    });
+
+    if (!response.ok) throw new Error("HTTP " + response.status);
+
+    let html = await response.text();
+
+    if (!html.trim()) throw new Error("File HTML kosong.");
+
+    // Menjaga agar asset relatif tetap mengarah ke folder Storage tool.
+    const base = '<base href="' +
+      url.href.replace(/&/g, "&amp;").replace(/"/g, "&quot;") +
+      '">';
+
+    if (/<head\b[^>]*>/i.test(html)) {
+      html = html.replace(/<head\b[^>]*>/i, match => match + base);
+    } else {
+      html = '<!doctype html><html><head>' + base + '</head><body>' + html + '</body></html>';
+    }
+
+    frame.srcdoc = html;
+
+  } catch (error) {
+    console.error("Tool load error:", error);
+
+    const detail = String(error.message || error).replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c]));
+
+    frame.srcdoc = `
+      <!doctype html>
+      <html lang="id">
+      <meta charset="utf-8">
+      <body style="font:15px Arial;padding:24px;color:#222">
+        <h2>Tool gagal dibuka</h2>
+        <p>Browser tidak dapat membaca file HTML dari Storage.</p>
+        <p>Pastikan bucket <b>tool-files</b> bersifat public dan file dapat diakses.</p>
+        <p>Detail: ${detail}</p>
+      </body>
+      </html>
+    `;
+  }
 }
 
 function closeTool() {
-  $("toolFrame").src = "about:blank";
+  $("toolFrame").srcdoc = "";
   $("toolViewer").hidden = true;
   document.body.style.overflow = "";
 }
 
 $("toolSearch").addEventListener("input", renderTools);
 $("closeTool").addEventListener("click", closeTool);
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("toolViewer").hidden) closeTool(); });
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("toolViewer").hidden) closeTool();
+});
 
 load();
 loadTools();
 </script>
+
 <audio id="lagu" src="lagu.mp3" loop></audio>
 <button id="musik" class="btn ghost" style="position:fixed;right:16px;bottom:16px;z-index:9">🔇</button>
+
 <script>
 const lagu = document.getElementById("lagu");
 const tombol = document.getElementById("musik");
+
 lagu.onplay = () => tombol.textContent = "🔊";
 lagu.onpause = () => tombol.textContent = "🔇";
+
 const mulai = () => lagu.play().catch(() => {});
+
 document.addEventListener("click", e => {
   if (e.target !== tombol) mulai();
 }, { once: true });
+
 tombol.onclick = () => lagu.paused ? mulai() : lagu.pause();
 mulai();
 </script>
+
 <script>
 for (let n = 0; n < 12; n++) {
   const p = document.createElement("span");

@@ -334,10 +334,10 @@ select.field option{
 .form-msg.ok{color:#83d9b5}
 
 /* ===== MENU GARIS TIGA ===== */
-#menuBtn{position:absolute;top:14px;left:50%;right:auto;
-  transform:translateX(-50%);z-index:60;width:52px;height:52px;
+#menuBtn{position:absolute;top:14px;right:14px;z-index:60;width:52px;height:52px;
   display:none;place-items:center;background:#160c11cc;
-  border:1px solid #ff405344;border-radius:14px;
+  border:0;border-left:1px solid #ff405344;
+  border-bottom:1px solid #ff405344;border-radius:0 0 0 14px;
   color:#fff;font-size:19px;cursor:pointer;backdrop-filter:blur(10px)}
 #menuBtn.show{display:grid}
 #menuTab{position:absolute;top:0;right:0;z-index:59;

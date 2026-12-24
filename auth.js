@@ -38,6 +38,11 @@ $("loginBtn").addEventListener("click", async () => {
   if (error) alert("Login gagal: " + error.message);
 });
 
+// Tampilkan alasan kalau login gagal setelah balik dari Google
+db.auth.initialize().then(({ error }) => {
+  if (error) $("loginMsg").textContent = "Login gagal: " + error.message;
+});
+
 async function checkAuth() {
   const { data } = await db.auth.getSession();
   currentUser = data.session ? data.session.user : null;
@@ -52,8 +57,15 @@ async function checkAuth() {
     return;
   }
 
-  const { data: profile } = await db.from("profiles")
+  const { data: profile, error: profileError } = await db.from("profiles")
     .select("*").eq("id", currentUser.id).maybeSingle();
+
+  if (profileError) {
+    $("loginMsg").textContent =
+      "Gagal ambil profil: " + profileError.message;
+    showPage("auth");
+    return;
+  }
 
   if (!profile) {
     $("loginBox").hidden = true;

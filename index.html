@@ -91,7 +91,7 @@ h2,h3{font-family:'Cinzel',serif;letter-spacing:.5px}
   <span aria-label="Rytnz Tools"><i style="animation-delay:0.80s">R</i><i style="animation-delay:0.92s">y</i><i style="animation-delay:1.04s">t</i><i style="animation-delay:1.16s">n</i><i style="animation-delay:1.28s">z</i><i>&nbsp;</i><i style="animation-delay:1.52s">T</i><i style="animation-delay:1.64s">o</i><i style="animation-delay:1.76s">o</i><i style="animation-delay:1.88s">l</i><i style="animation-delay:2.00s">s</i></span>
 </div>
 
-<section class="page active" id="profile">
+<section class="page" id="profile">
   <div class="profile-card glass">
     <video class="banner" id="banner" autoplay muted loop playsinline preload="auto" disablepictureinpicture hidden></video>
     <div class="ring"><img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg" class="avatar" alt="Profile"></div>
@@ -135,6 +135,134 @@ h2,h3{font-family:'Cinzel',serif;letter-spacing:.5px}
     </section>
   </div>
 </section>
+
+<!-- ===== LOGIN & SET USERNAME ===== -->
+<section class="page active" id="auth">
+  <div class="profile-card glass auth-card">
+    <img src="6c2fd1b2ed28a392e1459c479654a4ad.jpg"
+      class="avatar" alt="">
+    <h1>Rytnz Tools</h1>
+    <p class="muted" id="authText">
+      Login dulu buat masuk dan ikut global chat.
+    </p>
+
+    <div id="loginBox">
+      <button class="btn" id="loginBtn" type="button">
+        <i class="fa-brands fa-google"></i>Login dengan Google
+      </button>
+    </div>
+
+    <div id="setupBox" hidden>
+      <label class="field-label" for="setupUsername">
+        Pilih username
+      </label>
+      <input class="field" id="setupUsername" maxlength="20"
+        placeholder="3-20 karakter" autocomplete="off">
+      <div class="form-msg" id="setupMsg"></div>
+      <button class="btn" id="setupBtn" type="button"
+        style="width:100%">
+        Simpan &amp; Masuk
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROFIL PERSONAL ===== -->
+<section class="page" id="myprofile">
+  <div class="profile-card glass auth-card">
+    <div class="avatar-wrap" id="myAvatarWrap">
+      <img id="myAvatar" alt="">
+    </div>
+    <h2 id="myUsername" style="margin-bottom:6px">-</h2>
+    <div id="myTag"></div>
+
+    <label class="field-label" for="editUsername">Username</label>
+    <input class="field" id="editUsername" maxlength="20"
+      autocomplete="off">
+
+    <label class="field-label">Foto profil</label>
+    <label class="btn ghost" for="avatarInput"
+      style="cursor:pointer">
+      <i class="fa-solid fa-image"></i>Ganti foto
+    </label>
+    <input type="file" id="avatarInput"
+      accept="image/*" hidden>
+
+    <label class="field-label">Border avatar</label>
+    <div class="border-picker" id="borderPicker">
+      <button type="button" data-border="none">Polos</button>
+      <button type="button" data-border="crimson">Crimson</button>
+      <button type="button" data-border="gold">Gold</button>
+      <button type="button" data-border="sakura">Sakura</button>
+      <button type="button" data-border="crimson-leaf"
+        id="ownerBorderBtn">🍂 Owner</button>
+    </div>
+
+    <div class="form-msg" id="profileMsg"></div>
+    <div class="stack">
+      <button class="btn" id="saveProfileBtn" type="button">
+        Simpan
+      </button>
+      <button class="btn ghost" id="backProfileBtn" type="button">
+        Kembali
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU GARIS TIGA ===== -->
+<button id="menuBtn" type="button" aria-label="Menu">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<nav id="menuTab">
+  <div class="menu-head">
+    <img id="menuAvatar" alt="">
+    <div>
+      <b id="menuUsername">-</b>
+      <span id="menuRole">Member</span>
+    </div>
+  </div>
+  <button type="button" id="menuHome">
+    <i class="fa-solid fa-house"></i>Beranda
+  </button>
+  <button type="button" id="menuMain">
+    <i class="fa-solid fa-grid-2"></i>Main Interface
+  </button>
+  <button type="button" id="menuProfile">
+    <i class="fa-solid fa-user"></i>Profil Saya
+  </button>
+  <button type="button" id="menuChat">
+    <i class="fa-solid fa-comments"></i>Global Chat
+  </button>
+  <button type="button" id="menuLogout">
+    <i class="fa-solid fa-right-from-bracket"></i>Keluar
+  </button>
+</nav>
+
+<!-- ===== GLOBAL CHAT ===== -->
+<div id="swipeHint">CHAT ←</div>
+
+<aside id="chatPanel">
+  <div class="chat-head">
+    <button class="btn ghost" id="closeChat" type="button"
+      style="padding:9px 13px">
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+    <div>
+      <h3>Global Chat</h3>
+      <span>Semua yang login bisa baca dan kirim</span>
+    </div>
+  </div>
+  <div id="chatList"></div>
+  <form class="chat-form" id="chatForm">
+    <input class="field" id="chatInput" maxlength="500"
+      placeholder="Tulis pesan..." autocomplete="off">
+    <button class="btn" type="submit">
+      <i class="fa-solid fa-paper-plane"></i>
+    </button>
+  </form>
+</aside>
 
 <div id="toolViewer" class="tool-viewer" hidden>
   <div class="tool-viewer-bar">

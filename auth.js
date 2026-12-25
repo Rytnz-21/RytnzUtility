@@ -137,7 +137,9 @@ function applyProfile() {
     ...(myProfile.role === "owner" ? [ownerTag()] : [])
   );
 
-  $("ownerBorderBtn").disabled = myProfile.role !== "owner";
+  if ($("ownerBorderBtn")) {
+    $("ownerBorderBtn").disabled = myProfile.role !== "owner";
+  }
   document.querySelectorAll("#borderPicker button")
     .forEach(btn => {
       btn.classList.toggle(

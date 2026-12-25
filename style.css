@@ -431,3 +431,46 @@ select.field option{
 #loginBtn{display:flex!important;width:100%!important;
   justify-content:center!important;align-items:center;
   margin:0 auto!important}
+/* ===== BORDER BARU ===== */
+.avatar-wrap.border-frost::before,
+.avatar-wrap.border-crimson-wing::before,
+.avatar-wrap.border-violet-rose::before,
+.avatar-wrap.border-ink::before,
+.avatar-wrap.border-mono::before{background:none;animation:none}
+
+.avatar-wrap.border-frost::after,
+.avatar-wrap.border-crimson-wing::after,
+.avatar-wrap.border-violet-rose::after,
+.avatar-wrap.border-ink::after,
+.avatar-wrap.border-mono::after{content:"";position:absolute;
+inset:-25px;pointer-events:none;
+background-position:center;background-size:contain;background-repeat:no-repeat}
+
+.avatar-wrap.border-frost::after{
+background-image:url("border-frost.png");
+animation:glowFrost 3s ease-in-out infinite}
+@keyframes glowFrost{
+0%,100%{filter:drop-shadow(0 0 4px #4d9fff66)}
+50%{filter:drop-shadow(0 0 16px #7db8ffcc)}}
+
+.avatar-wrap.border-crimson-wing::after{
+background-image:url("border-crimson-wing.png");
+animation:bulanCahaya 3s ease-in-out infinite}
+
+.avatar-wrap.border-violet-rose::after{
+background-image:url("border-violet-rose.png");
+animation:glowViolet 3s ease-in-out infinite}
+@keyframes glowViolet{
+0%,100%{filter:drop-shadow(0 0 4px #7d4dff66)}
+50%{filter:drop-shadow(0 0 16px #a37dffcc)}}
+
+.avatar-wrap.border-ink::after{
+background-image:url("border-ink.png");
+animation:bulanCahaya 3s ease-in-out infinite}
+
+.avatar-wrap.border-mono::after{
+background-image:url("border-mono.png");
+animation:glowMono 3s ease-in-out infinite}
+@keyframes glowMono{
+0%,100%{filter:drop-shadow(0 0 4px #ffffff44)}
+50%{filter:drop-shadow(0 0 14px #ffffffaa)}}

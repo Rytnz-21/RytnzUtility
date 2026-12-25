@@ -190,14 +190,18 @@ h2,h3{font-family:'Cinzel',serif;letter-spacing:.5px}
       accept="image/*" hidden>
 
     <label class="field-label">Border avatar</label>
-    <div class="border-picker" id="borderPicker">
-      <button type="button" data-border="none">Polos</button>
-      <button type="button" data-border="crimson">Crimson</button>
-      <button type="button" data-border="gold">Gold</button>
-      <button type="button" data-border="sakura">Sakura</button>
-      <button type="button" data-border="crimson-leaf"
-        id="ownerBorderBtn">🍂 Owner</button>
-    </div>
+<div class="border-picker" id="borderPicker">
+ <button type="button" data-border="">Polos</button>
+ <button type="button" data-border="border-crimson">🌹 Crimson</button>
+ <button type="button" data-border="border-gold">🏆 Gold</button>
+ <button type="button" data-border="border-sakura">🌸 Sakura</button>
+ <button type="button" data-border="border-crimson-leaf">🍂 Owner</button>
+ <button type="button" data-border="border-frost">❄️ Frost</button>
+ <button type="button" data-border="border-crimson-wing">🪽 Wing</button>
+ <button type="button" data-border="border-violet-rose">💐 Violet</button>
+ <button type="button" data-border="border-ink">🖋️ Ink</button>
+ <button type="button" data-border="border-mono">❔ Mono</button>
+</div>
 
     <div class="form-msg" id="profileMsg"></div>
     <div class="stack">
@@ -539,6 +543,23 @@ for (let n = 0; n < 12; n++) {
   p.style.animationDelay = -Math.random() * 14 + "s";
   document.body.append(p);
 }
+</script>
+  // ===== PILIHAN BORDER AVATAR =====
+const BORDER_CLASSES=['border-crimson','border-gold','border-sakura',
+'border-crimson-leaf','border-frost','border-crimson-wing',
+'border-violet-rose','border-ink','border-mono'];
+function applyBorder(cls){
+ document.querySelectorAll('.avatar-wrap').forEach(w=>{
+  w.classList.remove(...BORDER_CLASSES);
+  if(cls)w.classList.add(cls);});
+ document.querySelectorAll('#borderPicker button').forEach(b=>
+  b.classList.toggle('active',b.dataset.border===cls));
+ localStorage.setItem('borderAvatar',cls);
+ if(typeof saveBorder==='function')saveBorder(cls);
+}
+document.querySelectorAll('#borderPicker button').forEach(b=>
+ b.addEventListener('click',()=>applyBorder(b.dataset.border)));
+applyBorder(localStorage.getItem('borderAvatar')||'border-crimson-leaf');
 </script>
 </body>
 </html>

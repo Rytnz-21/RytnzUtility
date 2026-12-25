@@ -474,3 +474,12 @@ animation:glowMono 3s ease-in-out infinite}
 @keyframes glowMono{
 0%,100%{filter:drop-shadow(0 0 4px #ffffff44)}
 50%{filter:drop-shadow(0 0 14px #ffffffaa)}}
+
+/* ===== PILIHAN BORDER ===== */
+.border-picker{display:flex;flex-wrap:wrap;gap:8px}
+.border-picker button{padding:10px 14px;border-radius:12px;cursor:pointer;
+background:#ffffff08;color:#fff;border:1px solid #ffffff1f;
+font:inherit;font-size:13px;transition:.25s}
+.border-picker button:hover{border-color:#ff405399;background:#ff405314}
+.border-picker button.active{background:linear-gradient(135deg,#d51f33,#7d0b18);
+border-color:#ff6b7a88;box-shadow:0 0 14px #ff243955;font-weight:700}

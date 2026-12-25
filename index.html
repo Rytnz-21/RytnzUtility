@@ -544,24 +544,5 @@ for (let n = 0; n < 12; n++) {
   document.body.append(p);
 }
 </script>
-
-<script>
-  // ===== PILIHAN BORDER AVATAR =====
-const BORDER_CLASSES=['border-crimson','border-gold','border-sakura',
-'border-crimson-leaf','border-frost','border-crimson-wing',
-'border-violet-rose','border-ink','border-mono'];
-function applyBorder(cls){
- document.querySelectorAll('.avatar-wrap').forEach(w=>{
-  w.classList.remove(...BORDER_CLASSES);
-  if(cls)w.classList.add(cls);});
- document.querySelectorAll('#borderPicker button').forEach(b=>
-  b.classList.toggle('active',b.dataset.border===cls));
- localStorage.setItem('borderAvatar',cls);
- if(typeof saveBorder==='function')saveBorder(cls);
-}
-document.querySelectorAll('#borderPicker button').forEach(b=>
- b.addEventListener('click',()=>applyBorder(b.dataset.border)));
-applyBorder(localStorage.getItem('borderAvatar')||'border-crimson-leaf');
-</script>
 </body>
 </html>

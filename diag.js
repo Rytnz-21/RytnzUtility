@@ -1,6 +1,7 @@
 (function () {
   const q = new URLSearchParams(location.search);
   if (q.get("diag") === "1") localStorage.setItem("diag", "1");
+  if (q.get("diag") === "0") localStorage.removeItem("diag");
   if (localStorage.getItem("diag") !== "1") return;
 
   const lines = [];

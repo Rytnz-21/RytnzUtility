@@ -543,6 +543,24 @@ for (let n = 0; n < 12; n++) {
   p.style.animationDelay = -Math.random() * 14 + "s";
   document.body.append(p);
 }
+
+<script>
+try{
+const BORDER_BARU=['border-crimson','border-gold','border-sakura',
+'border-crimson-leaf','border-frost','border-crimson-wing',
+'border-violet-rose','border-ink','border-mono'];
+window.applyBorderBaru=function(cls){
+ document.querySelectorAll('.avatar-wrap').forEach(w=>{
+  w.classList.remove(...BORDER_BARU);
+  if(cls)w.classList.add(cls);});
+ document.querySelectorAll('#borderPicker button').forEach(b=>
+  b.classList.toggle('active',b.dataset.border===cls));
+ localStorage.setItem('borderAvatar',cls);
+};
+document.querySelectorAll('#borderPicker button').forEach(b=>
+ b.addEventListener('click',()=>applyBorderBaru(b.dataset.border)));
+applyBorderBaru(localStorage.getItem('borderAvatar')||'border-crimson-leaf');
+}catch(e){console.log('Border error:',e)}
 </script>
 </body>
 </html>
